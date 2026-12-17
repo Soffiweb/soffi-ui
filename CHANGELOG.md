@@ -5,6 +5,17 @@
 ### Agregado
 
 - `.sw-topbar-logo-company`: modificador de `.sw-topbar-logo` para el logo que sube cada empresa. Lo pone sobre fondo blanco en ambos temas (un logo oscuro con transparencia desaparecía en el tema oscuro) y acota el tamaño para logos cuadrados u horizontales: 38 px de alto y hasta 140 px de ancho (34 × 76 px en celular). Venía de gesnom, que lo tenía como `<style>` local.
+- `.sw-stepper-guide`: variante de `.sw-stepper` para pasos informativos sin avance (marcadores en primario, conector tenue). La galería suma ejemplos del stepper vertical, con estados y en modo guía.
+
+### Cambiado
+
+- **`.sw-step.is-complete` pasa de verde (`--su`) a rosado de marca (`--a`)**, en marcador y conector, con el check en `--ac` para que se lea sobre el rosado. Es un cambio visual y afecta a todas las apps que usen `.is-complete`; no requiere cambiar markup.
+- `.sw-stepper-guide`: el conector tenue usa `opacity` en vez de `color-mix()`, así se ve igual en navegadores antiguos.
+
+### Corregido
+
+- `.sw-stepper` horizontal: el conector pasaba por debajo del título y parecía un subrayado. Ahora ocupa solo el espacio entre el texto y el paso siguiente.
+- `.sw-stepper-vertical`: conector centrado con el marcador y sin espacio sobrante después del último paso. `.sw-stepper` resetea `margin`, `padding` y viñetas para usarse sobre `<ol>`.
 
 ## 1.3.0 — 2026-11-17
 
