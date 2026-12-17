@@ -39,6 +39,18 @@
     flex-shrink: 0;
 }
 
+/* Logo subido por la empresa (cuadrado u horizontal). Va siempre sobre
+   blanco: un logo oscuro con transparencia desaparecería en el tema
+   oscuro. El blanco es intencional en ambos temas, no un token. */
+.sw-topbar-logo-company {
+    background: #ffffff;
+    border-radius: var(--r);
+    box-sizing: border-box;
+    height: 38px;
+    max-width: 140px;
+    padding: 2px;
+}
+
 .sw-topbar-logo-fallback {
     align-items: center;
     background: #e3e7f3;
@@ -615,6 +627,11 @@
     .sw-topbar-brand {
         gap: 10px;
         overflow: hidden;
+    }
+
+    .sw-topbar-logo-company {
+        height: 34px;
+        max-width: 76px;
     }
 
     .sw-topbar-company {
