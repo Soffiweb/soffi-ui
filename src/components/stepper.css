@@ -96,6 +96,19 @@
     height: auto;
 }
 
+/* Guia: pasos informativos, sin avance (no hay paso actual ni completado).
+   Todos los marcadores van en primario; combina con .sw-stepper-vertical. */
+.sw-stepper-guide .sw-step-marker {
+    border-color: var(--p);
+    background: var(--p);
+    color: var(--pc);
+}
+
+.sw-stepper-guide .sw-step:not(:last-child)::after {
+    background: rgba(40, 68, 154, 0.3);
+    background: color-mix(in srgb, var(--p) 30%, transparent);
+}
+
 @media (max-width: 767.98px) {
     .sw-stepper:not(.sw-stepper-vertical) {
         display: grid;
