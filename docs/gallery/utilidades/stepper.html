@@ -51,4 +51,224 @@
         <div class="sw-sb-group">Ejemplos reales</div>
         <a href="../empleados.html" class="sw-sb-link"><i class="fa-solid fa-users"></i> Empleados</a>
     </nav>
-<main class="sw-main"><div class="gal-hero"><h1>Stepper</h1><p>Progreso visual para procesos divididos en pasos.</p></div><section id="stepper" class="gal-section"><div class="gal-section-head"><h2>Estados del proceso</h2><p>Usa <code>.is-complete</code>, <code>.is-active</code> y <code>.sw-stepper-vertical</code>.</p></div><div class="gal-preview gal-preview-block"><div class="sw-stepper"><div class="sw-step is-complete"><span class="sw-step-marker"><i class="fa-solid fa-check"></i></span><span class="sw-step-content"><span class="sw-step-title">Datos</span><span class="sw-step-description">Completado</span></span></div><div class="sw-step is-active"><span class="sw-step-marker">2</span><span class="sw-step-content"><span class="sw-step-title">Confirmación</span><span class="sw-step-description">Paso actual</span></span></div><div class="sw-step"><span class="sw-step-marker">3</span><span class="sw-step-content"><span class="sw-step-title">Finalizar</span><span class="sw-step-description">Pendiente</span></span></div></div></div><details class="gal-code"><summary>Código</summary><div class="gal-code-body"><pre><code>&lt;div class="sw-step is-active"&gt;...&lt;/div&gt;</code></pre></div></details></section><section id="stepper-vertical" class="gal-section"><div class="gal-section-head"><h2>Vertical con estados</h2><p>El mismo stepper con <code>.sw-stepper-vertical</code>, para paneles laterales o pasos con descripción larga.</p></div><div class="gal-preview gal-preview-block"><ol class="sw-stepper sw-stepper-vertical"><li class="sw-step is-complete"><span class="sw-step-marker"><i class="fa-solid fa-check"></i></span><span class="sw-step-content"><span class="sw-step-title">Datos</span><span class="sw-step-description">Completado</span></span></li><li class="sw-step is-active"><span class="sw-step-marker">2</span><span class="sw-step-content"><span class="sw-step-title">Confirmación</span><span class="sw-step-description">Paso actual</span></span></li><li class="sw-step"><span class="sw-step-marker">3</span><span class="sw-step-content"><span class="sw-step-title">Finalizar</span><span class="sw-step-description">Pendiente</span></span></li></ol></div><details class="gal-code"><summary>Código</summary><div class="gal-code-body"><pre><code>&lt;ol class="sw-stepper sw-stepper-vertical"&gt;...&lt;/ol&gt;</code></pre></div></details></section><section id="stepper-guia" class="gal-section"><div class="gal-section-head"><h2>Vertical de guía</h2><p>Con <code>.sw-stepper-guide</code>, para instrucciones o flujos sugeridos que no registran avance. No lleva <code>.is-active</code> ni <code>.is-complete</code>.</p></div><div class="gal-preview gal-preview-block"><ol class="sw-stepper sw-stepper-vertical sw-stepper-guide"><li class="sw-step"><span class="sw-step-marker">1</span><span class="sw-step-content"><span class="sw-step-title">Actualizar catálogos</span><span class="sw-step-description">Periodos, departamentos y cargos.</span></span></li><li class="sw-step"><span class="sw-step-marker">2</span><span class="sw-step-content"><span class="sw-step-title">Revisar empleados</span><span class="sw-step-description">Validar los datos antes de continuar.</span></span></li><li class="sw-step"><span class="sw-step-marker">3</span><span class="sw-step-content"><span class="sw-step-title">Emitir documentos</span><span class="sw-step-description">Generar roles y reportes.</span></span></li></ol></div><details class="gal-code"><summary>Código</summary><div class="gal-code-body"><pre><code>&lt;ol class="sw-stepper sw-stepper-vertical sw-stepper-guide"&gt;...&lt;/ol&gt;</code></pre></div></details></section><nav class="gal-page-nav" aria-label="Navegación de documentación"></nav></main></div><footer class="sw-footer"><span>Soffi UI v0.11.1 — soffiweb/soffi-ui</span></footer><script src="../assets/gallery.js"></script></body></html>
+<main class="sw-main"><div class="gal-hero"><h1>Stepper</h1><p>Progreso visual para procesos divididos en pasos.</p></div><section id="stepper" class="gal-section"><div class="gal-section-head"><h2>Horizontal con estados</h2><p>Usa <code>.is-complete</code> y <code>.is-active</code>. Por debajo de 768px los pasos se apilan sin conector.</p></div><div class="gal-preview gal-preview-block"><ol class="sw-stepper">
+    <li class="sw-step is-complete">
+        <span class="sw-step-marker"><i class="fa-solid fa-check"></i></span>
+        <span class="sw-step-content">
+            <span class="sw-step-title">Datos</span>
+            <span class="sw-step-description">Completado</span>
+        </span>
+    </li>
+    <li class="sw-step is-active">
+        <span class="sw-step-marker">2</span>
+        <span class="sw-step-content">
+            <span class="sw-step-title">Confirmación</span>
+            <span class="sw-step-description">Paso actual</span>
+        </span>
+    </li>
+    <li class="sw-step">
+        <span class="sw-step-marker">3</span>
+        <span class="sw-step-content">
+            <span class="sw-step-title">Finalizar</span>
+            <span class="sw-step-description">Pendiente</span>
+        </span>
+    </li>
+</ol></div><details class="gal-code"><summary>Código</summary><div class="gal-code-body"><pre><code>&lt;ol class="sw-stepper"&gt;
+    &lt;li class="sw-step is-complete"&gt;
+        &lt;span class="sw-step-marker"&gt;&lt;i class="fa-solid fa-check"&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;span class="sw-step-content"&gt;
+            &lt;span class="sw-step-title"&gt;Datos&lt;/span&gt;
+            &lt;span class="sw-step-description"&gt;Completado&lt;/span&gt;
+        &lt;/span&gt;
+    &lt;/li&gt;
+    &lt;li class="sw-step is-active"&gt;
+        &lt;span class="sw-step-marker"&gt;2&lt;/span&gt;
+        &lt;span class="sw-step-content"&gt;
+            &lt;span class="sw-step-title"&gt;Confirmación&lt;/span&gt;
+            &lt;span class="sw-step-description"&gt;Paso actual&lt;/span&gt;
+        &lt;/span&gt;
+    &lt;/li&gt;
+    &lt;li class="sw-step"&gt;
+        &lt;span class="sw-step-marker"&gt;3&lt;/span&gt;
+        &lt;span class="sw-step-content"&gt;
+            &lt;span class="sw-step-title"&gt;Finalizar&lt;/span&gt;
+            &lt;span class="sw-step-description"&gt;Pendiente&lt;/span&gt;
+        &lt;/span&gt;
+    &lt;/li&gt;
+&lt;/ol&gt;</code></pre></div></details></section><section id="stepper-titulos-largos" class="gal-section"><div class="gal-section-head"><h2>Horizontal con títulos largos</h2><p>El conector ocupa solo el espacio libre entre el texto y el paso siguiente.</p></div><div class="gal-preview gal-preview-block"><ol class="sw-stepper">
+    <li class="sw-step is-complete">
+        <span class="sw-step-marker"><i class="fa-solid fa-check"></i></span>
+        <span class="sw-step-content">
+            <span class="sw-step-title">Información del empleado</span>
+            <span class="sw-step-description">Completado</span>
+        </span>
+    </li>
+    <li class="sw-step is-active">
+        <span class="sw-step-marker">2</span>
+        <span class="sw-step-content">
+            <span class="sw-step-title">Confirmación de documentos</span>
+            <span class="sw-step-description">Paso actual</span>
+        </span>
+    </li>
+    <li class="sw-step">
+        <span class="sw-step-marker">3</span>
+        <span class="sw-step-content">
+            <span class="sw-step-title">Aprobación final</span>
+            <span class="sw-step-description">Pendiente</span>
+        </span>
+    </li>
+</ol></div><details class="gal-code"><summary>Código</summary><div class="gal-code-body"><pre><code>&lt;ol class="sw-stepper"&gt;
+    &lt;li class="sw-step is-complete"&gt;
+        &lt;span class="sw-step-marker"&gt;&lt;i class="fa-solid fa-check"&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;span class="sw-step-content"&gt;
+            &lt;span class="sw-step-title"&gt;Información del empleado&lt;/span&gt;
+            &lt;span class="sw-step-description"&gt;Completado&lt;/span&gt;
+        &lt;/span&gt;
+    &lt;/li&gt;
+    &lt;li class="sw-step is-active"&gt;
+        &lt;span class="sw-step-marker"&gt;2&lt;/span&gt;
+        &lt;span class="sw-step-content"&gt;
+            &lt;span class="sw-step-title"&gt;Confirmación de documentos&lt;/span&gt;
+            &lt;span class="sw-step-description"&gt;Paso actual&lt;/span&gt;
+        &lt;/span&gt;
+    &lt;/li&gt;
+    &lt;li class="sw-step"&gt;
+        &lt;span class="sw-step-marker"&gt;3&lt;/span&gt;
+        &lt;span class="sw-step-content"&gt;
+            &lt;span class="sw-step-title"&gt;Aprobación final&lt;/span&gt;
+            &lt;span class="sw-step-description"&gt;Pendiente&lt;/span&gt;
+        &lt;/span&gt;
+    &lt;/li&gt;
+&lt;/ol&gt;</code></pre></div></details></section><section id="stepper-vertical" class="gal-section"><div class="gal-section-head"><h2>Vertical con estados</h2><p>El mismo stepper con <code>.sw-stepper-vertical</code>.</p></div><div class="gal-preview gal-preview-block"><ol class="sw-stepper sw-stepper-vertical">
+    <li class="sw-step is-complete">
+        <span class="sw-step-marker"><i class="fa-solid fa-check"></i></span>
+        <span class="sw-step-content">
+            <span class="sw-step-title">Datos</span>
+            <span class="sw-step-description">Completado</span>
+        </span>
+    </li>
+    <li class="sw-step is-active">
+        <span class="sw-step-marker">2</span>
+        <span class="sw-step-content">
+            <span class="sw-step-title">Confirmación</span>
+            <span class="sw-step-description">Paso actual</span>
+        </span>
+    </li>
+    <li class="sw-step">
+        <span class="sw-step-marker">3</span>
+        <span class="sw-step-content">
+            <span class="sw-step-title">Finalizar</span>
+            <span class="sw-step-description">Pendiente</span>
+        </span>
+    </li>
+</ol></div><details class="gal-code"><summary>Código</summary><div class="gal-code-body"><pre><code>&lt;ol class="sw-stepper sw-stepper-vertical"&gt;
+    &lt;li class="sw-step is-complete"&gt;
+        &lt;span class="sw-step-marker"&gt;&lt;i class="fa-solid fa-check"&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;span class="sw-step-content"&gt;
+            &lt;span class="sw-step-title"&gt;Datos&lt;/span&gt;
+            &lt;span class="sw-step-description"&gt;Completado&lt;/span&gt;
+        &lt;/span&gt;
+    &lt;/li&gt;
+    &lt;li class="sw-step is-active"&gt;
+        &lt;span class="sw-step-marker"&gt;2&lt;/span&gt;
+        &lt;span class="sw-step-content"&gt;
+            &lt;span class="sw-step-title"&gt;Confirmación&lt;/span&gt;
+            &lt;span class="sw-step-description"&gt;Paso actual&lt;/span&gt;
+        &lt;/span&gt;
+    &lt;/li&gt;
+    &lt;li class="sw-step"&gt;
+        &lt;span class="sw-step-marker"&gt;3&lt;/span&gt;
+        &lt;span class="sw-step-content"&gt;
+            &lt;span class="sw-step-title"&gt;Finalizar&lt;/span&gt;
+            &lt;span class="sw-step-description"&gt;Pendiente&lt;/span&gt;
+        &lt;/span&gt;
+    &lt;/li&gt;
+&lt;/ol&gt;</code></pre></div></details></section><section id="stepper-guia" class="gal-section"><div class="gal-section-head"><h2>Vertical de guía</h2><p>Con <code>.sw-stepper-guide</code>, para instrucciones o flujos sugeridos que no registran avance. No lleva <code>.is-active</code> ni <code>.is-complete</code>.</p></div><div class="gal-preview gal-preview-block"><ol class="sw-stepper sw-stepper-vertical sw-stepper-guide">
+    <li class="sw-step">
+        <span class="sw-step-marker">1</span>
+        <span class="sw-step-content">
+            <span class="sw-step-title">Actualizar catálogos</span>
+            <span class="sw-step-description">Periodos, departamentos y cargos.</span>
+        </span>
+    </li>
+    <li class="sw-step">
+        <span class="sw-step-marker">2</span>
+        <span class="sw-step-content">
+            <span class="sw-step-title">Revisar empleados</span>
+            <span class="sw-step-description">Validar los datos antes de continuar.</span>
+        </span>
+    </li>
+    <li class="sw-step">
+        <span class="sw-step-marker">3</span>
+        <span class="sw-step-content">
+            <span class="sw-step-title">Emitir documentos</span>
+            <span class="sw-step-description">Generar roles y reportes.</span>
+        </span>
+    </li>
+</ol></div><details class="gal-code"><summary>Código</summary><div class="gal-code-body"><pre><code>&lt;ol class="sw-stepper sw-stepper-vertical sw-stepper-guide"&gt;
+    &lt;li class="sw-step"&gt;
+        &lt;span class="sw-step-marker"&gt;1&lt;/span&gt;
+        &lt;span class="sw-step-content"&gt;
+            &lt;span class="sw-step-title"&gt;Actualizar catálogos&lt;/span&gt;
+            &lt;span class="sw-step-description"&gt;Periodos, departamentos y cargos.&lt;/span&gt;
+        &lt;/span&gt;
+    &lt;/li&gt;
+    &lt;li class="sw-step"&gt;
+        &lt;span class="sw-step-marker"&gt;2&lt;/span&gt;
+        &lt;span class="sw-step-content"&gt;
+            &lt;span class="sw-step-title"&gt;Revisar empleados&lt;/span&gt;
+            &lt;span class="sw-step-description"&gt;Validar los datos antes de continuar.&lt;/span&gt;
+        &lt;/span&gt;
+    &lt;/li&gt;
+    &lt;li class="sw-step"&gt;
+        &lt;span class="sw-step-marker"&gt;3&lt;/span&gt;
+        &lt;span class="sw-step-content"&gt;
+            &lt;span class="sw-step-title"&gt;Emitir documentos&lt;/span&gt;
+            &lt;span class="sw-step-description"&gt;Generar roles y reportes.&lt;/span&gt;
+        &lt;/span&gt;
+    &lt;/li&gt;
+&lt;/ol&gt;</code></pre></div></details></section><section id="stepper-angosto" class="gal-section"><div class="gal-section-head"><h2>Vertical en panel angosto</h2><p>Títulos y descripciones de varias líneas en 300px: el conector crece con el alto de cada paso.</p></div><div class="gal-preview gal-preview-block"><div style="max-width:300px"><ol class="sw-stepper sw-stepper-vertical">
+    <li class="sw-step is-complete">
+        <span class="sw-step-marker"><i class="fa-solid fa-check"></i></span>
+        <span class="sw-step-content">
+            <span class="sw-step-title">Registrar la información general del empleado</span>
+            <span class="sw-step-description">Nombres, identificación, fecha de ingreso y datos de contacto.</span>
+        </span>
+    </li>
+    <li class="sw-step is-active">
+        <span class="sw-step-marker">2</span>
+        <span class="sw-step-content">
+            <span class="sw-step-title">Asignar departamento, cargo y horario</span>
+            <span class="sw-step-description">Revisa que el cargo corresponda al departamento antes de guardar.</span>
+        </span>
+    </li>
+    <li class="sw-step">
+        <span class="sw-step-marker">3</span>
+        <span class="sw-step-content">
+            <span class="sw-step-title">Emitir el contrato</span>
+            <span class="sw-step-description">Se genera al aprobar los pasos anteriores.</span>
+        </span>
+    </li>
+</ol></div></div><details class="gal-code"><summary>Código</summary><div class="gal-code-body"><pre><code>&lt;ol class="sw-stepper sw-stepper-vertical"&gt;
+    &lt;li class="sw-step is-complete"&gt;
+        &lt;span class="sw-step-marker"&gt;&lt;i class="fa-solid fa-check"&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;span class="sw-step-content"&gt;
+            &lt;span class="sw-step-title"&gt;Registrar la información general del empleado&lt;/span&gt;
+            &lt;span class="sw-step-description"&gt;Nombres, identificación, fecha de ingreso y datos de contacto.&lt;/span&gt;
+        &lt;/span&gt;
+    &lt;/li&gt;
+    &lt;li class="sw-step is-active"&gt;
+        &lt;span class="sw-step-marker"&gt;2&lt;/span&gt;
+        &lt;span class="sw-step-content"&gt;
+            &lt;span class="sw-step-title"&gt;Asignar departamento, cargo y horario&lt;/span&gt;
+            &lt;span class="sw-step-description"&gt;Revisa que el cargo corresponda al departamento antes de guardar.&lt;/span&gt;
+        &lt;/span&gt;
+    &lt;/li&gt;
+    &lt;li class="sw-step"&gt;
+        &lt;span class="sw-step-marker"&gt;3&lt;/span&gt;
+        &lt;span class="sw-step-content"&gt;
+            &lt;span class="sw-step-title"&gt;Emitir el contrato&lt;/span&gt;
+            &lt;span class="sw-step-description"&gt;Se genera al aprobar los pasos anteriores.&lt;/span&gt;
+        &lt;/span&gt;
+    &lt;/li&gt;
+&lt;/ol&gt;</code></pre></div></details></section><nav class="gal-page-nav" aria-label="Navegación de documentación"></nav></main></div><footer class="sw-footer"><span>Soffi UI v0.11.1 — soffiweb/soffi-ui</span></footer><script src="../assets/gallery.js"></script></body></html>
