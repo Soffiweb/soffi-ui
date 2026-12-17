@@ -9,7 +9,7 @@
 
 ### Cambiado
 
-- **`.sw-step.is-complete` pasa de verde (`--su`) a rosado de marca (`--a`)**, en marcador y conector. Es un cambio visual y afecta a todas las apps que usen `.is-complete`; no requiere cambiar markup.
+- **`.sw-step.is-complete` pasa de verde (`--su`) a rosado de marca (`--a`)**, en marcador y conector, con el check en `--ac` para que se lea sobre el rosado. Es un cambio visual y afecta a todas las apps que usen `.is-complete`; no requiere cambiar markup.
 - `.sw-stepper-guide`: el conector tenue usa `opacity` en vez de `color-mix()`, así se ve igual en navegadores antiguos.
 
 ### Corregido

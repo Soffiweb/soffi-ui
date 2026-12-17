@@ -2792,7 +2792,8 @@ El conector lo dibuja el componente (`::after` de cada paso menos el último):
 no agregar líneas ni separadores a mano. En horizontal ocupa el espacio libre
 después del texto y se oculta por debajo de 768px; en vertical va centrado bajo
 el marcador y crece con títulos o descripciones de varias líneas. `.is-complete`
-se pinta con el acento de marca (`--a`), `.is-active` con el primario (`--p`).
+se pinta con el acento de marca (`--a`, con el check en `--ac`), `.is-active` con
+el primario (`--p`).
 
 ## Impresión — `.sw-print-*`
 

@@ -5630,7 +5630,7 @@ body.sw-modal-open {
 .sw-step.is-complete .sw-step-marker {
     border-color: var(--a);
     background: var(--a);
-    color: var(--btn-text);
+    color: var(--ac);
 }
 
 .sw-step.is-complete:not(:last-child)::after {
