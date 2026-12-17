@@ -2,6 +2,10 @@
 
 ## Sin publicar
 
+## 1.4.0 — 2026-12-16
+
+**Requiere PHP 8.2 o superior.** Se quita el soporte para PHP 8.1 (#13).
+
 ### Agregado
 
 - `.sw-topbar-logo-company`: modificador de `.sw-topbar-logo` para el logo que sube cada empresa. Lo pone sobre fondo blanco en ambos temas (un logo oscuro con transparencia desaparecía en el tema oscuro) y acota el tamaño para logos cuadrados u horizontales: 38 px de alto y hasta 140 px de ancho (34 × 76 px en celular). Venía de gesnom, que lo tenía como `<style>` local.
