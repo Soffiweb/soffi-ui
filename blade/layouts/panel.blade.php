@@ -18,7 +18,7 @@
       - View::share o un ViewComposer para $swBrand / $swLogo
 --}}
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" id="root">
+<html data-sw-sidebar-mode="{{ $swSidebarMode ?? 'manual' }}" lang="{{ str_replace('_', '-', app()->getLocale()) }}" id="root">
 <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -35,7 +35,7 @@
             try {
                 var t = localStorage.getItem('theme');
                 if (t) { document.getElementById('root').dataset.theme = t; }
-                if (localStorage.getItem('swSidebarCollapsed') === '1') {
+                if (document.documentElement.dataset.swSidebarMode !== 'auto' && localStorage.getItem('swSidebarCollapsed') === '1') {
                     document.documentElement.classList.add('sw-sidebar-collapsed');
                 }
             } catch (e) { /* localStorage bloqueado: se queda en claro y con sidebar */ }

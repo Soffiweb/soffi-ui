@@ -1,16 +1,17 @@
-# Graph Report - soffi-ui  (2026-11-12)
+# Graph Report - soffi-ui  (2026-12-20)
 
 ## Corpus Check
-- 35 files · ~54,704 words
+- 88 files · ~76,883 words
 - Verdict: corpus is large enough that graph structure adds value.
+- Unclassified: 4 file(s) not represented in the graph (top: (none) 3, .dist 1)
 
 ## Summary
-- 419 nodes · 462 edges · 55 communities (29 shown, 19 thin omitted)
-- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 10 edges (avg confidence: 0.85)
+- 578 nodes · 691 edges · 60 communities (33 shown, 27 thin omitted)
+- Extraction: 90% EXTRACTED · 10% INFERRED · 0% AMBIGUOUS · INFERRED: 69 edges (avg confidence: 0.93)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `a30d0e37`
+- Built from commit: `eeadcff5`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -20,69 +21,84 @@
 - soffi-ui.js
 - PackageContractTest
 - API
-- Soffi UI — sistema de diseño Soffiweb
-- Soffi UI — Laravel + Blade
+- Referencia complementaria
+- swOpenModal
 - Compatibilidad — la regla que no se negocia
 - Changelog
 - Soffiweb UI — Base Layout
+- panel.blade.php
 - Soffi UI
 - build-docs.php
-- Soffiweb UI — Components (CSS)
+- release
 - AI agent instructions
 - CLAUDE.md
 - THIRD_PARTY_NOTICES.md
-- Soffiweb UI - Patrones Blade
+- sidebar-auto.cjs
 - Contrato de releases
-- Utilidades nuevas en 0.11.0
-- Soffi UI — distribución para agentes
-- 0.3.0 — 2026-09-24
+- Soffiweb UI — Components (CSS)
+- 0.10.0 — 2026-09-29
+- steps
 - 0.2.0 — 2026-09-26
 - docs/getting-started.md
 - docs/agents.md
-- docs/laravel.md
+- Soffiweb UI — Tokens
 - docs/components.md
 - index.md
-- Sin publicar
+- 1.4.0 — 2026-12-16
 - 0.4.0 — 2026-09-26
-- 0.8.0 — 2026-09-28
+- Referencia complementaria
 - 0.11.0 — 2026-09-29
 - 0.11.1 — 2026-09-29
 - 0.11.2 — 2026-09-29
-- 0.11.3 — 2026-09-29
+- 0.1.0 — 2026-09-25
 - 0.4.0 — 2026-09-25
 - 0.3.0 — 2026-09-26
 - 1.1.0 — 2026-11-08
-- 1.2.0 — 2026-11-09
+- 0.5.0 — 2026-09-26
 - 0.6.0 — 2026-09-26
 - 0.1.1 — 2026-09-25
 - 1.0.2 — 2026-10-07
-- 0.7.0 — 2026-09-28
-- 1.0.1 — 2026-09-29
+- 1.0.3 — 2026-10-07
 - 1.0.4 — 2026-10-08
 - 1.2.1 — 2026-11-09
-- 0.5.0 — 2026-09-26
+- swInitAlerts
 - 0.6.1 — 2026-09-26
 - 0.9.0-rc.1 — 2026-09-28
+- caveman/SKILL.md
+- Soffiweb UI — Auth / Entry Screens
+- _config.yml
+- docs/tokens.md
+- 1.2.0 — 2026-11-09
+- 1.1.1 — 2026-11-09
 
 ## God Nodes (most connected - your core abstractions)
-1. `Changelog` - 29 edges
-2. `Soffi UI — Laravel + Blade` - 16 edges
-3. `Soffiweb UI — Components (CSS)` - 13 edges
-4. `API` - 13 edges
-5. `Soffi UI — sistema de diseño Soffiweb` - 11 edges
-6. `PackageContractTest` - 9 edges
-7. `Soffi UI` - 9 edges
-8. `Utilidades nuevas en 0.11.0` - 9 edges
-9. `Compatibilidad — la regla que no se negocia` - 8 edges
-10. `Soffiweb UI - Shared JS` - 8 edges
+1. `Changelog` - 31 edges
+2. `swOpenModal()` - 16 edges
+3. `Referencia complementaria` - 16 edges
+4. `Soffi UI — Laravel + Blade` - 16 edges
+5. `Soffiweb UI — Components (CSS)` - 13 edges
+6. `API` - 13 edges
+7. `Soffi UI — sistema de diseño Soffiweb` - 11 edges
+8. `Soffiweb UI — Base Layout` - 10 edges
+9. `Funciones internas` - 10 edges
+10. `PackageContractTest` - 9 edges
 
 ## Surprising Connections (you probably didn't know these)
-- None detected - all connections are within the same source files.
+- `Corregido` --references--> `swRestoreSidebar()`  [INFERRED]
+  CHANGELOG.md → js/soffi-ui.js
+- `Insignia que se reduce a icono` --references--> `swSyncCollapsibleBadges()`  [INFERRED]
+  skills/soffi-ui/components.md → js/soffi-ui.js
+- `Uso en React` --references--> `swOpenModal()`  [INFERRED]
+  README.md → js/soffi-ui.js
+- `Modal con botón cerrar — HTML` --references--> `swOpenModal()`  [INFERRED]
+  skills/soffi-ui/components.md → js/soffi-ui.js
+- `Agregado` --references--> `SoffiUiServiceProvider`  [INFERRED]
+  CHANGELOG.md → src-php/SoffiUiServiceProvider.php
 
 ## Import Cycles
 - None detected.
 
-## Communities (55 total, 19 thin omitted)
+## Communities (60 total, 27 thin omitted)
 
 ### Community 0 - "composer.json"
 Cohesion: 0.07
@@ -93,48 +109,48 @@ Cohesion: 0.06
 Nodes (27): GAL_MODAL_FOCUSABLE_SELECTOR, GAL_SIDEBAR_GROUPS, galCloseAllRowMenus(), galCloseDropdowns(), galCreatePageLink(), galFocusModal(), galGetGalleryUrl(), galGetOpenModal() (+19 more)
 
 ### Community 2 - "soffi-ui.js"
-Cohesion: 0.06
-Nodes (42): SW_MODAL_FOCUSABLE_SELECTOR, swCloseAllRowMenus(), swCloseDropdowns(), swCloseSidebar(), swCloseUserMenu(), swCollapseSidebar(), swDismissAlert(), swFocusModal() (+34 more)
+Cohesion: 0.07
+Nodes (47): Agregado, SW_MODAL_FOCUSABLE_SELECTOR, swCloseAllRowMenus(), swCloseDropdowns(), swCloseSidebar(), swCloseUserMenu(), swCollapseSidebar(), swFileInputName() (+39 more)
 
 ### Community 3 - "PackageContractTest"
-Cohesion: 0.17
-Nodes (4): Illuminate\Support\ServiceProvider, PHPUnit\Framework\TestCase, SoffiUiServiceProvider, PackageContractTest
+Cohesion: 0.09
+Nodes (11): 0.3.0 — 2026-09-24, 0.8.0 — 2026-09-28, Agregado, Agregado, Cambios incompatibles, Compatibilidad, Corregido, Estructura (+3 more)
 
 ### Community 4 - "API"
-Cohesion: 0.09
-Nodes (23): Acciones de cabecera con desborde, API, Collapse / acordeón, Contador de caracteres, Dependencias, Dropdown genérico, En React, Funciones de alerta (nuevas en 0.3.0, venían de SoffiFac) (+15 more)
+Cohesion: 0.18
+Nodes (11): swCloseAllModals(), Acciones de cabecera con desborde, API, Collapse / acordeón, Dropdown genérico, Inputs, Modales, Select buscador propio (+3 more)
 
-### Community 6 - "Soffi UI — sistema de diseño Soffiweb"
-Cohesion: 0.07
-Nodes (25): Componentes, Ejemplo — login, Layout base, Prohibido en estas pantallas, Soffiweb UI — Auth / Entry Screens, Action card — `.sw-action-card` (nuevo), Banner de impersonación — `.sw-impersonation-banner` (venía de SoffiFac), Componentes nuevos en 0.3.0 (unificación de las 4 apps) (+17 more)
+### Community 6 - "Referencia complementaria"
+Cohesion: 0.13
+Nodes (15): Action card: tamaños de grid y de acción, Actividad reciente, Botones, badges y cards: tamaños, Dashboard: layout, Dona con leyenda, Formularios: estados, Métricas: icono y tendencia, Product card — `.sw-product-card` (+7 more)
 
-### Community 7 - "Soffi UI — Laravel + Blade"
-Cohesion: 0.12
-Nodes (16): Contrato de consistencia visual, Contrato de markup del layout (`layouts/app.blade.php`), Instalación en un proyecto nuevo, Listados interactivos actuales, Patrones Blade estándar, Prohibido, Regla de densidad visual, Regla de marca en topbar (+8 more)
+### Community 7 - "swOpenModal"
+Cohesion: 0.06
+Nodes (42): 1.3.0 — 2026-11-17, Agregado, Cambiado, Corregido, Contrato de vistas, Instalación, Layout recomendado, swCloseModal() (+34 more)
 
 ### Community 8 - "Compatibilidad — la regla que no se negocia"
 Cohesion: 0.22
 Nodes (9): Compatibilidad — la regla que no se negocia, Cómo calcular el valor estático, El check, El número que explica todo, El piso, Features permitidas y prohibidas, Regla 1 — `color-mix()` siempre con fallback estático, Regla 2 — dentro de `:root` va `@supports`, no doble declaración (+1 more)
 
 ### Community 9 - "Changelog"
-Cohesion: 0.18
-Nodes (10): 0.10.0 — 2026-09-29, 0.1.0 — 2026-09-25, 0.9.0 — 2026-09-28, 1.0.3 — 2026-10-07, 1.1.1 — 2026-11-09, Agregado, Agregado, Changelog (+2 more)
+Cohesion: 0.20
+Nodes (9): 0.11.3 — 2026-09-29, 0.7.0 — 2026-09-28, 0.9.0 — 2026-09-28, 1.0.1 — 2026-09-29, Agregado, Changelog, Corregido, Corregido (+1 more)
 
 ### Community 10 - "Soffiweb UI — Base Layout"
-Cohesion: 0.22
-Nodes (8): Contenido del footer (reglas), Cómo agregar secciones al sidebar, Datos del header — vienen del backend, nunca desde Blade, Enlace simple, Estructura HTML, Responsabilidades por zona, Soffiweb UI — Base Layout, Submenú expandible
+Cohesion: 0.15
+Nodes (12): Breadcrumb, Contenido del footer (reglas), Cómo agregar secciones al sidebar, Datos del header — vienen del backend, nunca desde Blade, Enlace simple, Estructura HTML, Footer: contacto y redes, Responsabilidades por zona (+4 more)
 
 ### Community 15 - "Soffi UI"
-Cohesion: 0.17
+Cohesion: 0.18
 Nodes (11): Desarrollo, Documentación pública, Estado de migración, Estructura, Instalación en una app Laravel, Pendientes conocidos, Por qué existe, Reglas (+3 more)
 
 ### Community 16 - "build-docs.php"
-Cohesion: 0.32
+Cohesion: 0.28
 Nodes (3): buildGallery(), copyTree(), writeFile()
 
-### Community 17 - "Soffiweb UI — Components (CSS)"
-Cohesion: 0.14
-Nodes (14): Accordion visual, Campo de búsqueda con selector — `.sw-search-field`, Collapse / acordeón — HTML, Contador de caracteres — `.sw-field-counter`, Familias canónicas, Filtros plegables de listado, Modal con botón cerrar — HTML, Pantallas de captura compactas — `.sw-crud-page-compact` (+6 more)
+### Community 17 - "release"
+Cohesion: 0.07
+Nodes (35): name, runs-on, steps, strategy, name, runs-on, steps, concurrency (+27 more)
 
 ### Community 18 - "AI agent instructions"
 Cohesion: 0.40
@@ -144,25 +160,21 @@ Nodes (4): AI agent instructions, caveman, graphify, skills
 Cohesion: 0.50
 Nodes (3): caveman, graphify, skills
 
-### Community 21 - "Soffiweb UI - Patrones Blade"
-Cohesion: 0.25
-Nodes (8): Formularios Parciales En Modal, Patrón 1: CRUD/Listado, Patrón 2: Tabs Con Resumen, Patrón 3: Vista Operativa Financiera, Patrón 4: Listado interactivo, Reglas base, Sin Framework CSS, Soffiweb UI - Patrones Blade
+### Community 21 - "sidebar-auto.cjs"
+Cohesion: 0.12
+Nodes (10): assert, body, context, { readFileSync }, root, sidebar, source, sub (+2 more)
 
 ### Community 22 - "Contrato de releases"
 Cohesion: 0.29
 Nodes (6): CI, Commits, Contrato de releases, Fuente de verdad, Puerta local, Tag estable
 
-### Community 23 - "Utilidades nuevas en 0.11.0"
-Cohesion: 0.22
-Nodes (9): Actualizaciones 0.11.1–0.11.3, Dropdown — `.sw-dropdown*`, Impresión — `.sw-print-*`, Skeleton — `.sw-skeleton*`, Spinner — `.sw-spinner*`, Stepper — `.sw-stepper*`, Switch — `.sw-switch*`, Tooltip — `.sw-tooltip` (+1 more)
+### Community 23 - "Soffiweb UI — Components (CSS)"
+Cohesion: 0.15
+Nodes (13): Accordion visual, Campo de búsqueda con selector — `.sw-search-field`, Collapse / acordeón — HTML, Familias canónicas, Filtros plegables de listado, Modal con botón cerrar — HTML, Pantallas de captura compactas — `.sw-crud-page-compact`, Soffiweb UI — Components (CSS) (+5 more)
 
-### Community 25 - "Soffi UI — distribución para agentes"
-Cohesion: 0.14
-Nodes (12): Activación, Bundle, Flujo mínimo, Rutas, Soffi UI — distribución para agentes, Validación de instalación, 1. Preparar el agente, 2. Usar el agente (+4 more)
-
-### Community 26 - "0.3.0 — 2026-09-24"
-Cohesion: 0.33
-Nodes (6): 0.3.0 — 2026-09-24, Agregado, Cambios incompatibles, Compatibilidad, Estructura, Unificación
+### Community 26 - "steps"
+Cohesion: 0.07
+Nodes (28): concurrency, cancel-in-progress, group, environment, name, runs-on, steps, name (+20 more)
 
 ### Community 27 - "0.2.0 — 2026-09-26"
 Cohesion: 0.50
@@ -176,49 +188,69 @@ Nodes (4): Desarrollo del paquete, Instalación, Layout, Siguiente paso
 Cohesion: 0.50
 Nodes (3): Activación, Instalación, Validación
 
-### Community 30 - "docs/laravel.md"
-Cohesion: 0.50
-Nodes (3): Contrato de vistas, Instalación, Layout recomendado
+### Community 30 - "Soffiweb UI — Tokens"
+Cohesion: 0.12
+Nodes (16): Anchos de columna del grid, Breakpoints, Cambio incompatible en 0.3.0, Compatibilidad, CSS Variables — Pegar en `<style>` o CSS global, Escala de z-index, Grids automáticos: `--sw-grid-min` y `--sw-grid-cols`, Nombres largos `--sw-*` y alias (+8 more)
 
-### Community 33 - "Sin publicar"
+### Community 33 - "1.4.0 — 2026-12-16"
 Cohesion: 0.50
-Nodes (4): Agregado, Cambiado, Corregido, Sin publicar
+Nodes (4): 1.4.0 — 2026-12-16, Agregado, Cambiado, Corregido
 
 ### Community 34 - "0.4.0 — 2026-09-26"
 Cohesion: 0.67
 Nodes (3): 0.4.0 — 2026-09-26, Agregado, Corregido
 
-### Community 35 - "0.8.0 — 2026-09-28"
-Cohesion: 0.67
-Nodes (3): 0.8.0 — 2026-09-28, Agregado, Corregido
+### Community 35 - "Referencia complementaria"
+Cohesion: 0.05
+Nodes (35): Activación, Bundle, Flujo mínimo, Rutas, Soffi UI — distribución para agentes, Validación de instalación, Action card — `.sw-action-card` (nuevo), Actualizaciones 0.11.1–0.11.3 (+27 more)
 
 ### Community 42 - "1.1.0 — 2026-11-08"
-Cohesion: 0.50
-Nodes (4): 1.1.0 — 2026-11-08, Agregado, Cambiado, Corregido
+Cohesion: 0.67
+Nodes (3): 1.1.0 — 2026-11-08, Cambiado, Corregido
 
-### Community 43 - "1.2.0 — 2026-11-09"
+### Community 51 - "swInitAlerts"
+Cohesion: 0.22
+Nodes (13): swDismissAlert(), swInitAlerts(), swStackAlerts(), Banner de impersonación — `.sw-impersonation-banner` (venía de SoffiFac), Componentes nuevos en 0.3.0 (unificación de las 4 apps), Regla anti doble-espaciado (venía de SoffiFac), Resumen de rol — `.sw-rol-summary` (venía de gesnom `dev`), Toast — `.sw-alert-toast` (venía de SoffiFac) (+5 more)
+
+### Community 55 - "caveman/SKILL.md"
+Cohesion: 0.17
+Nodes (10): caveman, Example output, How to invoke, See also, What it does, Auto-Clarity, Boundaries, Intensity (+2 more)
+
+### Community 56 - "Soffiweb UI — Auth / Entry Screens"
+Cohesion: 0.20
+Nodes (9): Campos con icono y avisos, Card con cabecera de color, Componentes, Ejemplo — login, Layout base, Pantalla dividida (visual + formulario), Prohibido en estas pantallas, Soffiweb UI — Auth / Entry Screens (+1 more)
+
+### Community 57 - "_config.yml"
+Cohesion: 0.22
+Nodes (8): baseurl, description, header_pages, lang, markdown, theme, title, url
+
+### Community 60 - "docs/tokens.md"
+Cohesion: 0.50
+Nodes (3): Escala tipográfica, Reglas rápidas, Variables frecuentes
+
+### Community 61 - "1.2.0 — 2026-11-09"
 Cohesion: 0.67
 Nodes (3): 1.2.0 — 2026-11-09, Agregado, Cambiado
 
 ## Knowledge Gaps
-- **203 isolated node(s):** `name`, `description`, `type`, `license`, `keywords` (+198 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 259 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **19 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **1 isolated node(s):** `soffi-ui::layouts.panel`
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 343 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **27 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Soffiweb UI - Shared JS` connect `API` to `Soffi UI — sistema de diseño Soffiweb`?**
-  _High betweenness centrality (0.033) - this node is a cross-community bridge._
-- **Why does `Changelog` connect `Changelog` to `0.3.0 — 2026-09-24`, `0.2.0 — 2026-09-26`, `Sin publicar`, `0.4.0 — 2026-09-26`, `0.8.0 — 2026-09-28`, `0.11.0 — 2026-09-29`, `0.11.1 — 2026-09-29`, `0.11.2 — 2026-09-29`, `0.11.3 — 2026-09-29`, `0.4.0 — 2026-09-25`, `0.3.0 — 2026-09-26`, `1.1.0 — 2026-11-08`, `1.2.0 — 2026-11-09`, `0.6.0 — 2026-09-26`, `0.1.1 — 2026-09-25`, `1.0.2 — 2026-10-07`, `0.7.0 — 2026-09-28`, `1.0.1 — 2026-09-29`, `1.0.4 — 2026-10-08`, `1.2.1 — 2026-11-09`, `0.5.0 — 2026-09-26`, `0.6.1 — 2026-09-26`, `0.9.0-rc.1 — 2026-09-28`?**
-  _High betweenness centrality (0.026) - this node is a cross-community bridge._
-- **Why does `Soffi UI — Laravel + Blade` connect `Soffi UI — Laravel + Blade` to `Soffi UI — sistema de diseño Soffiweb`?**
-  _High betweenness centrality (0.024) - this node is a cross-community bridge._
-- **What connects `name`, `description`, `type` to the rest of the system?**
-  _203 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Why does `Changelog` connect `Changelog` to `PackageContractTest`, `swOpenModal`, `0.10.0 — 2026-09-29`, `0.2.0 — 2026-09-26`, `1.4.0 — 2026-12-16`, `0.4.0 — 2026-09-26`, `0.11.0 — 2026-09-29`, `0.11.1 — 2026-09-29`, `0.11.2 — 2026-09-29`, `0.1.0 — 2026-09-25`, `0.4.0 — 2026-09-25`, `0.3.0 — 2026-09-26`, `1.1.0 — 2026-11-08`, `0.5.0 — 2026-09-26`, `0.6.0 — 2026-09-26`, `0.1.1 — 2026-09-25`, `1.0.2 — 2026-10-07`, `1.0.3 — 2026-10-07`, `1.0.4 — 2026-10-08`, `1.2.1 — 2026-11-09`, `0.6.1 — 2026-09-26`, `0.9.0-rc.1 — 2026-09-28`, `1.2.0 — 2026-11-09`, `1.1.1 — 2026-11-09`?**
+  _High betweenness centrality (0.168) - this node is a cross-community bridge._
+- **Are the 13 inferred relationships involving `swOpenModal()` (e.g. with `Contrato de vistas` and `swSyncDateInputColor()`) actually correct?**
+  _`swOpenModal()` has 13 INFERRED edges - model-reasoned connections that need verification._
+- **What connects `soffi-ui::layouts.panel` to the rest of the system?**
+  _1 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `composer.json` be split into smaller, more focused modules?**
   _Cohesion score 0.06896551724137931 - nodes in this community are weakly interconnected._
+- **Why does `Patrón 4: Listado interactivo` connect `soffi-ui.js` to `gallery.js`, `swOpenModal`?**
+  _High betweenness centrality (0.096) - this node is a cross-community bridge._
 - **Should `gallery.js` be split into smaller, more focused modules?**
   _Cohesion score 0.06086956521739131 - nodes in this community are weakly interconnected._
-- **Should `soffi-ui.js` be split into smaller, more focused modules?**
-  _Cohesion score 0.06127946127946128 - nodes in this community are weakly interconnected._
+- **Why does `galLoadEmployees()` connect `gallery.js` to `soffi-ui.js`?**
+  _High betweenness centrality (0.092) - this node is a cross-community bridge._

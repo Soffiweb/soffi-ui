@@ -670,3 +670,162 @@
         padding: var(--sw-spacing-md) 14px;
     }
 }
+
+.sw-sb-brand-logo {
+    display: none;
+}
+
+/* Opt-in automatic sidebar. Width stays in the layout flow. */
+html[data-sw-sidebar-mode="auto"] {
+    --sw-sidebar-width: 245px;
+    --sw-sidebar-compact-width: 64px;
+}
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+    html[data-sw-sidebar-mode="auto"] .sw-sidebar {
+        display: flex;
+        width: var(--sw-sidebar-compact-width);
+        overflow-x: hidden;
+        transition: width 0.25s ease, background 0.25s;
+    }
+    html[data-sw-sidebar-mode="auto"] .sw-sidebar:hover,
+    html[data-sw-sidebar-mode="auto"] .sw-sidebar:focus-within {
+        width: var(--sw-sidebar-width);
+    }
+    html[data-sw-sidebar-mode="auto"] .sw-sidebar-toggle,
+    html[data-sw-sidebar-mode="auto"] .sw-sb-close {
+        display: none;
+    }
+    html[data-sw-sidebar-mode="auto"] .sw-sb-link {
+        flex-shrink: 0;
+        white-space: nowrap;
+        padding-left: 11px;
+        padding-right: 11px;
+        min-height: calc(1.5em + 1.3rem);
+    }
+    html[data-sw-sidebar-mode="auto"] .sw-sb-link.active,
+    html[data-sw-sidebar-mode="auto"] .sw-sidebar > .sw-sb-link.open {
+        padding-left: 8px;
+    }
+    html[data-sw-sidebar-mode="auto"] .sw-sb-brand,
+    html[data-sw-sidebar-mode="auto"] .sw-sb-group,
+    html[data-sw-sidebar-mode="auto"] .sw-sb-form,
+    html[data-sw-sidebar-mode="auto"] .sw-sb-sub {
+        flex-shrink: 0;
+        min-width: calc(var(--sw-sidebar-width) - 24px);
+    }
+    html[data-sw-sidebar-mode="auto"] .sw-sb-link i {
+        flex-shrink: 0;
+    }
+    html[data-sw-sidebar-mode="auto"] .sw-sidebar:not(:hover):not(:focus-within) .sw-sb-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+    html[data-sw-sidebar-mode="auto"] .sw-sidebar:not(:hover):not(:focus-within) .sw-sb-group,
+    html[data-sw-sidebar-mode="auto"] .sw-sidebar:not(:hover):not(:focus-within) .sw-sb-form,
+    html[data-sw-sidebar-mode="auto"] .sw-sidebar:not(:hover):not(:focus-within) .sw-arrow {
+        visibility: hidden;
+        pointer-events: none;
+    }
+    html[data-sw-sidebar-mode="auto"] .sw-sidebar:not(:hover):not(:focus-within) .sw-sb-sub {
+        display: none;
+    }
+}
+
+/* Large touch screens use the same button-driven overlay. */
+@media (min-width: 1200px) and (hover: none), (min-width: 1200px) and (pointer: coarse) {
+    html[data-sw-sidebar-mode="auto"] body.sw-sidebar-open {
+        overflow: hidden;
+    }
+
+    html[data-sw-sidebar-mode="auto"] .sw-sidebar {
+        position: fixed;
+        top: 58px;
+        bottom: 0;
+        left: 0;
+        z-index: var(--sw-z-sidebar);
+        visibility: hidden;
+        transform: translateX(-100%);
+        transition:
+            background 0.25s,
+            transform 0.2s ease,
+            visibility 0.2s ease;
+    }
+
+    html[data-sw-sidebar-mode="auto"] body.sw-sidebar-open .sw-sidebar {
+        visibility: visible;
+        transform: translateX(0);
+    }
+
+    html[data-sw-sidebar-mode="auto"] .sw-sidebar-backdrop {
+        position: fixed;
+        inset: 58px 0 0;
+        z-index: var(--sw-z-sidebar-backdrop);
+        display: block;
+        border: 0;
+        background: rgba(0, 0, 0, 0.38);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease;
+    }
+
+    html[data-sw-sidebar-mode="auto"] body.sw-sidebar-open .sw-sidebar-backdrop {
+        opacity: 1;
+        pointer-events: auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html[data-sw-sidebar-mode="auto"] .sw-sidebar {
+        transition: none;
+    }
+}
+
+/* Automatic brand: compact logo and expanded application name. */
+html[data-sw-sidebar-mode="auto"] .sw-sb-brand-logo {
+    display: block;
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+    float: left;
+    margin-right: var(--sw-spacing-sm);
+}
+html[data-sw-sidebar-mode="auto"] .sw-sb-brand {
+    min-height: 52px;
+}
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+    html[data-sw-sidebar-mode="auto"] .sw-sb-brand {
+        min-width: 0;
+        white-space: nowrap;
+        padding-left: 4px;
+        padding-right: 4px;
+    }
+    html[data-sw-sidebar-mode="auto"] .sw-sidebar:not(:hover):not(:focus-within) .sw-sb-brand-name,
+    html[data-sw-sidebar-mode="auto"] .sw-sidebar:not(:hover):not(:focus-within) .sw-sb-brand-sub {
+        display: none;
+    }
+}
+
+/* Compact navigation keeps only the brand space, without group gaps.
+   The background also supports consumer sidebars with their own markup. */
+html[data-sw-sidebar-mode="auto"] .sw-sb-brand {
+    background: url("./soffiweb-logo.png") no-repeat 4px 4px / 32px 32px;
+    padding-left: 44px;
+}
+html[data-sw-sidebar-mode="auto"] .sw-sb-brand-logo {
+    display: none;
+}
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+    html[data-sw-sidebar-mode="auto"] .sw-sidebar:not(:hover):not(:focus-within) .sw-sb-group {
+        display: none;
+    }
+    html[data-sw-sidebar-mode="auto"] .sw-sidebar:not(:hover):not(:focus-within) .sw-sb-brand {
+        min-height: 52px;
+        height: 52px;
+        margin-bottom: var(--sw-spacing-sm);
+        padding: 4px;
+    }
+}

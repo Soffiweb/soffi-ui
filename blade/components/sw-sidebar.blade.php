@@ -30,6 +30,7 @@
 <nav class="sw-sidebar" id="{{ $id }}" aria-label="Navegación principal">
     <div class="sw-sb-brand">
         <button type="button" class="sw-sb-close" onclick="swCollapseSidebar()" aria-label="Cerrar menú"><i class="fa-solid fa-angles-left" aria-hidden="true"></i></button>
+        <img class="sw-sb-brand-logo" src="{{ asset('vendor/soffi-ui/soffiweb-logo.png') }}" alt="Soffiweb" width="32" height="32">
         <div class="sw-sb-brand-name">{{ $brand }}</div>
         @if ($brandSub)
             <div class="sw-sb-brand-sub">{{ $brandSub }}</div>
@@ -49,7 +50,7 @@
                 @if (! empty($item['icon']))
                     <i class="fa {{ $item['icon'] }}" aria-hidden="true"></i>
                 @endif
-                {{ $item['label'] }}
+                <span class="sw-sb-label">{{ $item['label'] }}</span>
             </button>
             <div class="sw-sb-sub {{ ($item['open'] ?? false) ? 'open' : '' }}" id="{{ $submenuId }}">
                 @foreach ($item['children'] as $child)
@@ -58,7 +59,7 @@
                         @if (! empty($child['icon']))
                             <i class="fa {{ $child['icon'] }}" aria-hidden="true"></i>
                         @endif
-                        {{ $child['label'] }}
+                        <span class="sw-sb-label">{{ $child['label'] }}</span>
                     </a>
                 @endforeach
             </div>
@@ -68,7 +69,7 @@
                 @if (! empty($item['icon']))
                     <i class="fa {{ $item['icon'] }}" aria-hidden="true"></i>
                 @endif
-                {{ $item['label'] }}
+                <span class="sw-sb-label">{{ $item['label'] }}</span>
             </a>
         @endif
     @endforeach

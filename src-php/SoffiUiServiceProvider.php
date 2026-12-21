@@ -36,6 +36,7 @@ class SoffiUiServiceProvider extends ServiceProvider
         $this->publishes([
             $root . '/dist/soffi-ui.css' => public_path('vendor/soffi-ui/soffi-ui.css'),
             $root . '/dist/soffi-ui.js' => public_path('vendor/soffi-ui/soffi-ui.js'),
+            $root . '/dist/soffiweb-logo.png' => public_path('vendor/soffi-ui/soffiweb-logo.png'),
         ], 'soffi-ui');
 
         // Capa Blade — opcional (ver docs/auditoria-estilos.md §5.6).

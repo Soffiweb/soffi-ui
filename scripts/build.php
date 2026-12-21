@@ -90,6 +90,8 @@ $css = $banner . "\n" . implode("\n\n", $chunks) . "\n";
 file_put_contents($dist . '/soffi-ui.css', $css);
 printf("dist/soffi-ui.css   %d archivos, %d lineas, %s\n", count($chunks), $lineCount, formatBytes(strlen($css)));
 
+copy($root . '/assets/soffiweb-logo.png', $dist . '/soffiweb-logo.png');
+
 $js = rtrim((string) file_get_contents($root . '/js/soffi-ui.js'));
 file_put_contents($dist . '/soffi-ui.js', $js . "\n");
 printf("dist/soffi-ui.js    %d lineas, %s\n", substr_count($js, "\n") + 1, formatBytes(strlen($js)));
@@ -131,6 +133,7 @@ if ($target !== null) {
 
     copy($dist . '/soffi-ui.css', $vendorDir . '/soffi-ui.css');
     copy($dist . '/soffi-ui.js', $vendorDir . '/soffi-ui.js');
+    copy($dist . '/soffiweb-logo.png', $vendorDir . '/soffiweb-logo.png');
     echo "\npublicado en {$vendorDir}/\n";
 }
 
