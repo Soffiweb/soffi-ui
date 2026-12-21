@@ -349,7 +349,7 @@ Markup en `components.md` (`.sw-field-counter`).
 
 ## Funciones de alerta (nuevas en 0.3.0, venían de SoffiFac)
 
-`soffi-ui.js` del paquete tiene **53 funciones** y varios selectores/constants
+`soffi-ui.js` del paquete tiene **55 funciones** y varios selectores/constants
 internos. La API incluye tema, layout, dropdowns, menús de fila, tablas,
 modales accesibles, tabs, collapse, inputs, selects y alertas.
 
@@ -421,3 +421,18 @@ estado con React. No llamar a estas funciones.
 
 El CSS sí es directamente reutilizable: `className="sw-btn sw-btn-primary"`
 funciona igual que `class=`.
+
+
+### Modo automático del sidebar
+
+`swSidebarAutoMode()` consulta el atributo de html.
+`swSyncAutoSidebar()` sincroniza el estado interno
+`.sw-sidebar-auto-expanded` y ARIA con cursor, foco y overlay.
+`swToggleSidebar()` y `swCollapseSidebar()` no fijan expansión en escritorio
+automático; el estado depende del cursor y foco. En overlay mantienen su función.
+Sin el atributo, las funciones conservan la persistencia manual existente.
+
+En escritorio automático, `swSyncAutoSidebar()` cierra los submenús al
+contraerse y sincroniza sus botones con aria-expanded=false. Conserva el
+resaltado del grupo que contiene un enlace activo. No cierra submenús con
+foco interno ni modifica su comportamiento en modo manual u overlay.

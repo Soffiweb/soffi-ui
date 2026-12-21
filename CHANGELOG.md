@@ -2,6 +2,15 @@
 
 ## Sin publicar
 
+## 1.5.0 — 2026-12-20
+
+### Agregado
+
+- Modo opcional `data-sw-sidebar-mode="auto"`: barra compacta en escritorio, expansión con cursor o foco, transición de ancho y apertura por botón en móvil y dispositivos táctiles. Ignora la preferencia manual guardada sin modificarla.
+- Submenús se cierran al contraer; el grupo activo conserva su resaltado. En compacto se eliminan huecos de los títulos de grupo.
+- Isotipo PNG de Soffiweb distribuido mediante el build y el tag de publicación `soffi-ui`.
+- Documentación de integración y pruebas de estado del sidebar. El modo manual mantiene su comportamiento.
+
 ## 1.4.0 — 2026-12-16
 
 **Requiere PHP 8.2 o superior.** Se quita el soporte para PHP 8.1 (#13).

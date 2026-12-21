@@ -336,3 +336,42 @@ Lo genera `<x-sw-breadcrumb>` (ver `laravel.md`); estas son las clases que produ
 - `.sw-breadcrumb-context` — último ítem opcional, atenuado y sin salto de línea, para texto de contexto como "Periodo: 2026". Sale de la prop `context` del componente.
 
 Los enlaces del breadcrumb van en color primario y se subrayan al pasar el cursor o enfocarlos.
+
+## Sidebar automático opcional
+
+Añadir `data-sw-sidebar-mode="auto"` a `<html>` desde el HTML inicial.
+Con el layout del paquete, pasar `swSidebarMode => 'auto'` como dato de vista.
+El modo predeterminado sigue siendo manual.
+
+En escritorio (1200px, hover y puntero fino), el sidebar ocupa
+`--sw-sidebar-compact-width` (64px) y se expande hasta
+`--sw-sidebar-width` (245px) con cursor o foco interno. Ambos tokens pueden
+sobrescribirse en el selector del modo. El ancho participa en el flujo;
+el contenedor consumidor debe colocar sidebar y contenido en una fila flexible.
+Respeta reduced motion. No lee ni modifica la preferencia manual localStorage.
+Los botones superior e interior se ocultan en este escritorio; en móvil o
+puntero táctil se conserva el overlay y los botones.
+
+Las etiquetas principales deben usar `.sw-sb-label`; se ocultan visualmente,
+conservando su nombre accesible. Cada entrada principal requiere un icono.
+Al contraerse en escritorio, cierra los submenús y actualiza aria-expanded.
+Al expandirse permanecen cerrados hasta pulsar su botón. El foco interno
+impide el cierre. El grupo con un enlace activo conserva su resaltado. Los footers personalizados se muestran al expandir.
+Las vistas Blade publicadas deben actualizarse con revisión de sus cambios propios.
+
+El modo automático conserva el espacio vertical de marca, grupos y footer
+al compactarse. Los submenús no reservan espacio en compacto; abrir uno
+desplaza los iconos inferiores mientras permanezca expandido.
+
+En modo automático, `.sw-sb-brand-logo` muestra el isotipo PNG de Soffiweb
+arriba del sidebar (32px), junto al nombre al expandir. El build copia
+`assets/soffiweb-logo.png` a dist y el tag soffi-ui lo publica en
+`vendor/soffi-ui/soffiweb-logo.png`. En modo manual permanece oculto.
+Los sidebars propios pueden usar la misma imagen y clase.
+
+En compacto se eliminan los títulos de grupo y sus márgenes: los iconos
+quedan consecutivos. Solo se reserva espacio superior para la marca.
+El isotipo se dibuja como fondo de `.sw-sb-brand`, también para sidebars
+propios sin imagen en su HTML. La URL es relativa al CSS publicado;
+se debe publicar el PNG junto al CSS. La imagen HTML se oculta para evitar
+duplicación; el nombre de la aplicación permanece visible al expandir.
