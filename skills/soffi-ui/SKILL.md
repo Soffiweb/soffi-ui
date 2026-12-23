@@ -26,7 +26,7 @@ Antes de crear o refactorizar vistas, leer las fuentes del paquete:
 | `src/base/reset.css` | reset + resets de markup heredado |
 | `src/base/utilities.css` | utilidades (`sw-mt-*`, `sw-d-flex`, `sw-text-*`…) |
 | `src/components/*.css` | 37 archivos, un componente o familia por archivo |
-| `js/soffi-ui.js` | 55 funciones, vanilla |
+| `js/soffi-ui.js` | 57 funciones, vanilla |
 
 `dist/` y `public/vendor/soffi-ui/` son **salida de build**: el próximo
 `php scripts/build.php` los sobrescribe. Todo cambio va a `src/`.
@@ -126,10 +126,13 @@ fallback acumuladas entre SoffiFac y gesnom `dev`).
 | [tokens.md](tokens.md) | paleta, tipografía, espaciado, radios, breakpoints |
 | [layout.md](layout.md) | shell, topbar (tenant/periodo), menú de usuario, sidebar, footer |
 | [components.md](components.md) | catálogo completo de componentes `sw-*` |
-| [js.md](js.md) | las 55 funciones, y qué hacer en React |
+| [js.md](js.md) | las 57 funciones, y qué hacer en React |
 | [auth.md](auth.md) | pantallas de login / selección de empresa / recuperar clave |
 | [laravel.md](laravel.md) | **integración Laravel + Blade — leer para cualquier vista** |
 | [view-patterns.md](view-patterns.md) | patrones de vistas CRUD, listados, formularios |
+| [responsive.md](responsive.md) | **cómo debe quedar cada pantalla en celular y tablet — obligatorio en toda vista** |
+| [ux.md](ux.md) | **estados, mensajes, formularios, confirmaciones y accesibilidad — obligatorio en toda vista** |
+| [classes.md](classes.md) | índice de clases por archivo; buscar, no leer completo |
 
 Las apps Soffiweb son Laravel + Blade: para tocar una vista se leen
 `laravel.md` y `view-patterns.md` además de los capítulos de CSS.
@@ -137,12 +140,17 @@ Las apps Soffiweb son Laravel + Blade: para tocar una vista se leen
 ## Flujo obligatorio
 
 1. Identificar si el cambio afecta tokens, componente, JS, layout, Blade o React.
-2. Leer el capítulo correspondiente antes de escribir código.
+2. Leer solo lo necesario. Para una vista: `view-patterns.md`, `responsive.md` y
+   `ux.md`. De `components.md`, solo la sección del componente que se va a usar.
 3. Reutilizar `sw-*` y la API compartida; no crear equivalentes locales.
-4. Validar tema claro/oscuro, teclado, foco y piso de navegador.
-5. Si cambia `src/` o `js/`, ejecutar `composer check-compat`, `composer test` y
+4. Diseñar los tres anchos desde el inicio (390, 768 y 1440), no solo escritorio.
+5. Cubrir los estados: vacío, cargando, error y sin permiso.
+6. Validar tema claro/oscuro, teclado, foco y piso de navegador, y pasar la lista
+   de cierre de `responsive.md` y la de `ux.md`.
+7. Si cambia `src/` o `js/`, ejecutar `php scripts/build-class-index.php`,
+   `composer check-compat`, `composer check-skills`, `composer test` y
    `composer build`; nunca editar `dist/` manualmente.
-6. Si solo cambia documentación, validar enlaces relativos y frontmatter.
+8. Si solo cambia documentación, validar enlaces relativos y frontmatter.
 
 ## Familias de componentes estándar
 
@@ -150,8 +158,8 @@ Usar estas familias antes de crear clases nuevas:
 
 - **Página**: `sw-crud-page`, `sw-crud-container`, `sw-crud-head`, `sw-crud-title`, `sw-crud-actions`.
 - **Layout base**: `sw-app`, `sw-body`, `sw-main`, `sw-footer`, `sw-footer-links` (topbar y sidebar tienen su propia familia, ver `layout.md`).
-- **Filtros/listas**: `sw-list-card`, `sw-list-toolbar`, `sw-list-search`, `sw-list-filter-row`, `sw-list-filter-control` (`-sm` para selectores cortos), `sw-list-filter-actions`, `sw-list-meta`, `sw-list-count`.
-- **Tablas**: `sw-table-wrap`, `sw-list-table-wrap` (altura acotada + header sticky), `sw-table-sticky-col` (columna fija horizontal en todos los anchos; agregar al `th` y `td` de la columna elegida), `sw-table` (se densifica sola hasta 1280px; usarla en listados), `sw-table-compact` (densa en todos los anchos; solo reportes con muchas columnas), `sw-table-striped`, `sw-table-min-md/lg/xl`, `sw-table-totals` (fila de sumas anclada), `sw-table-actions`, `sw-bico`, `sw-row-menu*`, `sw-money`.
+- **Filtros/listas**: `sw-list-card`, `sw-list-toolbar`, `sw-list-search`, `sw-list-filter-row`, `sw-list-filter-control` (`-sm` para selectores cortos), `sw-list-filter-actions`, `sw-list-filters-toggle` + `sw-list-filters-panel` (filtros plegables en celular), `sw-list-meta`, `sw-list-count`.
+- **Tablas**: `sw-table-wrap`, `sw-list-table-wrap` (altura acotada + header sticky), `sw-table-sticky-col` (columna fija horizontal en todos los anchos; agregar al `th` y `td` de la columna elegida), `sw-table` (se densifica sola hasta 1280px; usarla en listados), `sw-table-compact` (densa en todos los anchos; solo reportes con muchas columnas), `sw-table-striped`, `sw-table-min-md/lg/xl`, `sw-table-totals` (fila de sumas anclada), `sw-table-cards` + `sw-table-cards-wrap` (**la fila pasa a tarjeta por debajo de 992px; por defecto en listados**), `sw-table-actions`, `sw-bico`, `sw-row-menu*`, `sw-money`.
 - **Estados y formularios**: `sw-alert` (+ `sw-alert-toast` para avisos efímeros), `sw-empty-state`, `sw-field`, `sw-label`, `sw-input`, `sw-select`, `sw-textarea`, `sw-error`, `sw-required`, `sw-hint`, `sw-hint-error`, `sw-form-actions`.
 - **Navegación**: `sw-breadcrumb*`, `sw-pagination`, `sw-pg-btn`, `sw-pg-ellipsis`, `sw-pagination-summary`.
 - **Tabs/paneles**: `sw-panel-tabs`, `sw-panel-card`, `sw-panel-tab-pane`, `sw-tabs`, `sw-tab`.
@@ -163,30 +171,17 @@ Usar estas familias antes de crear clases nuevas:
 Catálogo completo en [components.md](components.md). El estado de pendientes
 rumbo a `1.0.0` está documentado abajo; no declarar esa versión todavía.
 
-## Estado actual y preparación para 1.0.0
+## Versión
 
-Versión actual del paquete: `0.11.3`. La galería ya cubre el flujo de
-empleados con modal de alta, dropdown de acciones, skeleton, spinner, refresh
-y tablas con menú de fila portalizado. `gal*` pertenece a la galería; no es API
-del paquete ni debe copiarse a una app.
+La versión instalada es la de `composer.lock` de la app (en el paquete, `VERSION`).
+Los cambios de cada versión están en `CHANGELOG.md`. No escribir números de
+versión en los capítulos: se desactualizan.
 
-Cambios de la serie actual documentados en esta skill:
+Si una clase o función de esta skill no aparece en
+`vendor/soffiweb/soffi-ui/src/`, la app tiene una versión anterior: avisar y
+proponer `composer update soffiweb/soffi-ui`, no reemplazarla con CSS local.
 
-- `0.11.0`: dropdown, spinner, tooltip, switch, skeleton, stepper e impresión.
-- `0.11.1`: páginas independientes de utilidades y navegación sincronizada.
-- `0.11.2`: skeleton composable con variables de tamaño y divider de dropdown.
-- `0.11.3`: menús de fila por encima de columnas sticky y contenedores con overflow.
-
-Bloqueadores antes de `1.0.0`:
-
-- retrofit de `font-size` inline heredado en Sofficon, con QA visual;
-- pruebas visuales o snapshots para los dos temas y layouts principales.
-
-SweetAlert2 y accordion visual ya forman parte del paquete; queda publicar los
-artefactos actualizados en las apps y validar el retrofit de Sofficon.
-
-La skill no debe cambiar `VERSION`, `CHANGELOG.md`, tags ni `metadata.version`
-como parte de una actualización documental.
+`gal*` pertenece a la galería; no es API del paquete ni debe copiarse a una app.
 
 ## Capa Blade del paquete
 

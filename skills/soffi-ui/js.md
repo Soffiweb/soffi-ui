@@ -349,7 +349,7 @@ Markup en `components.md` (`.sw-field-counter`).
 
 ## Funciones de alerta (nuevas en 0.3.0, venían de SoffiFac)
 
-`soffi-ui.js` del paquete tiene **55 funciones** y varios selectores/constants
+`soffi-ui.js` del paquete tiene **57 funciones** y varios selectores/constants
 internos. La API incluye tema, layout, dropdowns, menús de fila, tablas,
 modales accesibles, tabs, collapse, inputs, selects y alertas.
 
@@ -402,6 +402,8 @@ Se listan para que la IA no las reimplemente ni las llame por error.
 | `swOverflowCollapse(box)` | Mueve los botones sobrantes de un `[data-sw-overflow]` a un `.sw-dropdown` ("Más acciones"). |
 | `swOverflowRestore(box)` | Deshace lo anterior: devuelve cada botón a su lugar y quita el dropdown si lo creó. |
 | `swOverflowItemClick()` | Cierra los dropdowns al elegir un botón movido al menú. |
+| `swSetLoading(boton, cargando, texto)` | Pone o quita el spinner y bloquea el botón. Con `data-sw-loading="Guardando…"` en el `<form>` se llama sola al enviar; a mano solo en envíos por `fetch`. |
+| `swLabelTableCards(root)` | Copia los encabezados a `data-label` en las tablas `.sw-table-cards`. Corre al cargar; llamarla después de insertar filas por AJAX. |
 | `swSyncOverflow(small)` | Aplica `swOverflowCollapse` o `swOverflowRestore` a todos los `[data-sw-overflow]` según el breakpoint (<992px). |
 | `swInitCollapsibleBadges()` | Llama `swSyncCollapsibleBadges()` y la repite cuando cambia el tamaño de cada `.sw-list-table-wrap` (`ResizeObserver`). |
 | `swGetOpenModal()` | Devuelve el `.sw-modal-backdrop.is-open` más reciente (el de arriba) o `null`. |

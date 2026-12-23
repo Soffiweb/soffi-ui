@@ -2,6 +2,18 @@
 
 ## Sin publicar
 
+### Agregado
+
+- `.sw-table-cards` + `.sw-table-cards-wrap`: por debajo de 992px cada fila de la tabla se ve como tarjeta (dos por fila en tablet). Opt-in; en escritorio no cambia nada. `swLabelTableCards()` toma las etiquetas del `<thead>`.
+- `data-sw-loading="Guardando…"` en un `<form>`: spinner en el botón al enviar y bloqueo del segundo envío. `swSetLoading()` para envíos por `fetch`.
+- Skill: capítulos `responsive.md` y `ux.md`, e índice `classes.md` generado con `php scripts/build-class-index.php`.
+
+### Cambiado
+
+- `.needs-validation`: al fallar, el foco pasa al primer campo con error y los campos llevan `aria-invalid`.
+- En pantallas táctiles de menos de 992px, los campos usan letra de 16px para que Safari en iPhone no acerque la pantalla.
+- Skill: `components.md` ya no copia el CSS del paquete (estaba desactualizado).
+
 ## 1.5.0 — 2026-12-20
 
 ### Agregado

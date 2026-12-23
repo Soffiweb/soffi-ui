@@ -7,7 +7,7 @@ CSS y JS plano. Sin Bootstrap, sin Popper, sin jQuery, sin Tailwind, sin Vue.
 **Sin Node**: el build es PHP.
 
 - **565 clases** `sw-*` — componentes base, utilidades y layout Soffiweb
-- **55 funciones** JS vanilla (modales, tabs, collapse, validación, tema, sidebar…)
+- **57 funciones** JS vanilla (modales, tabs, collapse, validación, tema, sidebar…)
 - Tema claro y oscuro
 - Piso de navegador: **Chrome/Edge 109 · Firefox 115 ESR · Safari 15.6**
 
@@ -83,7 +83,7 @@ src/
 ├── tokens/        color.css · spacing.css · typography.css
 ├── base/          reset.css · utilities.css
 └── components/    37 archivos, uno por componente o familia
-js/soffi-ui.js     55 funciones vanilla
+js/soffi-ui.js     57 funciones vanilla
 blade/             layout panel + componentes sw-* (opcional)
 skills/soffi-ui/   skill de IA — este repo es su origen
 dist/              salida del build. NO EDITAR

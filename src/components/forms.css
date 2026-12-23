@@ -685,3 +685,16 @@
     color: var(--er);
     font-weight: 600;
 }
+
+/* Safari en iPhone acerca la pantalla al enfocar un campo con letra menor a
+   16px y no la vuelve a alejar. Solo aplica a pantallas tactiles. */
+@media (max-width: 991.98px) and (pointer: coarse) {
+    .sw-input,
+    .sw-select,
+    .sw-textarea,
+    .sw-form-compact .sw-input,
+    .sw-form-compact .sw-select,
+    .sw-form-compact .sw-textarea {
+        font-size: var(--sw-text-lg);
+    }
+}
