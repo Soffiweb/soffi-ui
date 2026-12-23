@@ -6,6 +6,7 @@
 
 - `.sw-table-cards` + `.sw-table-cards-wrap`: por debajo de 992px cada fila de la tabla se ve como tarjeta (dos por fila en tablet). Opt-in; en escritorio no cambia nada. `swLabelTableCards()` toma las etiquetas del `<thead>`.
 - `data-sw-loading="Guardando…"` en un `<form>`: spinner en el botón al enviar y bloqueo del segundo envío. `swSetLoading()` para envíos por `fetch`.
+- `.sw-table-cards-hide` en un `<th>`: oculta esa columna en las tarjetas (datos secundarios). `.sw-table-cards-form`: tabla de captura con inputs que pasa a tarjetas de una columna. `.sw-modal-mobile-full`: modal a pantalla completa en celular.
 - Skill: capítulos `responsive.md` y `ux.md`, e índice `classes.md` generado con `php scripts/build-class-index.php`.
 
 ### Cambiado

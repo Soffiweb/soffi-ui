@@ -29,6 +29,12 @@ Usando el markup estándar no hay que escribir nada para esto. No duplicarlo:
   contenedor. Es la opción por defecto en todo listado administrativo.
 - **Primera columna:** lo que identifica al registro (nombre, con el código o
   documento debajo en `sw-table-subtitle`). Es el título de la tarjeta.
+- **Largo de la tarjeta:** título + 3 o 4 datos + estado + acciones. Con más de
+  5 o 6 columnas, marcar las secundarias con `sw-table-cards-hide` (solo lo que
+  también está en la ficha). Una tarjeta con 8 campos hace una pantalla de
+  22 filas de casi 7 000px.
+- **Filas por página:** 10 en celular. Paginar es mejor que una lista infinita
+  de tarjetas.
 - **Filtros:** el buscador siempre visible; los demás dentro de
   `sw-list-filters-panel`, con `sw-list-filters-toggle` y su contador. Con algún
   filtro activo, el panel llega abierto desde el servidor.
@@ -46,17 +52,24 @@ Usando el markup estándar no hay que escribir nada para esto. No duplicarlo:
 </div>
 ```
 
-**Cuándo no usar tarjetas:** tablas de captura con inputs por fila, y reportes
-donde se comparan cifras entre filas (balances, roles de pago). Ahí se deja el
-scroll horizontal, con la columna que identifica la fila o la de acciones fija
-(`sw-table-sticky-col`).
+**Cuándo no usar tarjetas:** reportes donde se comparan cifras entre filas
+(balances, roles de pago). Ahí se deja el scroll horizontal, con la columna que
+identifica la fila o la de acciones fija (`sw-table-sticky-col`).
+
+**Tabla con inputs por fila** (detalle de un depósito, líneas de una factura):
+en un modal de celular los campos quedan de 40px y no se puede escribir. Usar
+`sw-table-cards sw-table-cards-form`: cada fila es una tarjeta con campos a
+todo el ancho. Ver `components.md`.
 
 ### Formulario y modal
 
 - Una columna en celular. Campos cortos relacionados (desde/hasta, cantidad y
   precio) pueden ir de a dos con `sw-col-xs-6`.
-- `sw-modal-lg` para formularios. Más de unos 12 campos, o pasos que dependen
-  entre sí: página propia o `sw-stepper`, no modal.
+- `sw-modal-lg` para formularios, con `sw-modal-mobile-full` si es largo: en
+  celular ocupa toda la pantalla y hay un solo scroll. Más de unos 12 campos, o
+  pasos que dependen entre sí: página propia o `sw-stepper`, no modal.
+- Nada de scroll dentro de scroll: ni una tabla con scroll lateral dentro de un
+  modal con scroll vertical.
 - El teclado del celular tapa media pantalla: el botón de guardar va al final
   del formulario, nunca fijo encima de los campos.
 - Teclado correcto: `type="email"`, `type="tel"`, `inputmode="decimal"` para
@@ -105,7 +118,9 @@ Revisar en 360, 390, 768 y 1440, en claro y oscuro:
 - [ ] La primera línea de la tarjeta dice de qué registro se trata.
 - [ ] Filtros plegados, con contador si hay activos.
 - [ ] La acción principal se ve sin buscarla.
-- [ ] El modal se puede llenar, enviar y cerrar en 360px.
+- [ ] El modal se puede llenar, enviar y cerrar en 360px. Abrir también el de
+      **editar**, que suele ser el más largo, con datos cargados.
+- [ ] Cada campo mide al menos 44px de alto y se ve completo mientras se escribe.
 - [ ] Probado con textos largos, montos grandes y lista vacía.
 
 Prueba rápida de desborde en la consola del navegador (debe dar `[]`):

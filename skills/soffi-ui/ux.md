@@ -8,7 +8,7 @@ arma; este capítulo dice **cómo debe responder**.
 | Estado | Con qué | Regla |
 |---|---|---|
 | Cargando página o bloque | `sw-skeleton-card` con `aria-busy="true"` | solo si tarda más de medio segundo |
-| Guardando | `data-sw-loading="Guardando…"` en el form | siempre: evita el doble registro |
+| Guardando | `data-sw-loading="Guardando…"` en el form | siempre: evita el doble registro. Si el envío no recarga la página (`fetch`), liberar el botón con `swSetLoading(boton, false)` al terminar **y también al fallar**, o se queda cargando para siempre |
 | Vacío, primera vez | `sw-empty-state` | decir qué falta y ofrecer la acción: "Todavía no hay socios" + botón Agregar |
 | Vacío por filtros | `sw-empty-state` | "Ningún resultado con estos filtros" + Limpiar filtros |
 | Éxito | `sw-alert sw-alert-success sw-alert-toast` con `role="status"` | corto y en pasado: "Depósito guardado" |
@@ -35,6 +35,10 @@ segundo hace creer que se perdieron los datos si dice "Sin registros".
 - El botón de guardar no se deshabilita por campos incompletos: se deja pulsar y
   se muestra qué falta. `.needs-validation` lleva el foco al primer error.
 - Los botones que no envían llevan `type="button"`.
+- **Campos que otra librería esconde** (select2 u otro): `.needs-validation`
+  marca y enfoca el `<select>` original, que está oculto. Comprobar en el
+  navegador que el foco llega al control visible y que el error (borde y texto)
+  se ve junto a él; si no, marcar también el control visible.
 
 ## Mensajes
 
@@ -96,6 +100,7 @@ mezclarlos; los ejemplos van en tú.
 
 - [ ] Vacío, vacío por filtros, cargando, error y sin permiso resueltos.
 - [ ] Doble clic en Guardar no crea dos registros.
+- [ ] Si el guardado falla sin recargar, el botón vuelve a quedar usable.
 - [ ] Un error de validación conserva lo escrito y lleva al campo.
 - [ ] Anular o eliminar nombra el registro y lo que va a pasar.
 - [ ] Se completa la tarea principal solo con teclado.

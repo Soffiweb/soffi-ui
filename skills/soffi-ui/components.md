@@ -148,8 +148,36 @@ van dos tarjetas por fila. En escritorio la tabla no cambia.
 - `.sw-table-cards-full` en un `<td>` lo muestra a todo el ancho (observaciones).
 - La celda con `.sw-table-actions` recibe `.sw-table-cards-actions` sola.
 - Si las filas llegan por AJAX, llamar `swLabelTableCards(contenedor)`.
-- No usar en tablas de captura (inputs por fila) ni en reportes donde se comparan
-  cifras entre filas: ahí se mantiene el scroll horizontal.
+- **Menos campos por tarjeta:** con más de 5 o 6 columnas la tarjeta se vuelve
+  larguísima. Marcar con `.sw-table-cards-hide` el `<th>` de las columnas
+  secundarias: en tarjeta se ocultan y en escritorio se ven igual. Solo para
+  datos que también están en la ficha del registro; nunca el estado ni las
+  acciones.
+- No usar en reportes donde se comparan cifras entre filas: ahí se mantiene el
+  scroll horizontal.
+
+### Tabla de captura (inputs por fila) — `.sw-table-cards-form`
+
+Para tablas con campos editables, como el detalle de un depósito. Junto a
+`.sw-table-cards`, cada fila es una tarjeta de una columna y cada campo ocupa
+todo el ancho (44px de alto). La primera celda es una casilla con su etiqueta al
+lado: escribir `data-label="Incluir"` en ella.
+
+```html
+<div class="sw-table-wrap sw-table-cards-wrap">
+    <table class="sw-table sw-detail-table sw-table-cards sw-table-cards-form">
+        <thead><tr><th>Sel.</th><th>Descripción</th><th>Valor</th><th>Concepto</th></tr></thead>
+        <tbody>
+            <tr>
+                <td data-label="Incluir"><input type="checkbox" name="chk[]"></td>
+                <td><input class="sw-input" name="descripcion[]"></td>
+                <td><input class="sw-input" name="valor[1]" inputmode="decimal"></td>
+                <td><input class="sw-input" name="concepto[1]"></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+```
 
 ## Botón con carga — `data-sw-loading`
 
@@ -297,6 +325,8 @@ Dentro de un formulario parcial reutilizado, cerrar sin hardcodear el id:
 - El clic en el backdrop y la tecla `Escape` cierran el modal.
 - Ancho: `.sw-modal-sm` para confirmaciones, `.sw-modal` por defecto y
   `.sw-modal-lg` para formularios o contenido amplio.
+- `.sw-modal-mobile-full` (opcional) junto a `.sw-modal`: por debajo de 576px
+  el modal ocupa toda la ventana. Úsalo en formularios largos.
 - El foco pasa al primer campo al abrir, queda atrapado dentro del modal y
   vuelve al botón que lo abrió al cerrar.
 - El backdrop y `Escape` cierran por defecto. Para un modal obligatorio usar

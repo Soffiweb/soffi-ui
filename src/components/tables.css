@@ -1105,3 +1105,57 @@
         margin-top: 14px;
     }
 }
+
+/* Columna secundaria: .sw-table-cards-hide en su <th>. En tarjeta se oculta de
+   la vista (por debajo de 992px); en escritorio se ve igual. swLabelTableCards()
+   copia la marca a las celdas de esa columna. Solo para datos que tambien estan
+   en la ficha del registro; nunca para estado ni acciones. */
+@media (max-width: 991.98px) {
+    .sw-table-cards-wrap .sw-table.sw-table-cards tbody tr > .sw-table-cards-hide,
+    .sw-table-cards-wrap .sw-table.sw-table-cards tfoot tr > .sw-table-cards-hide {
+        display: none;
+    }
+}
+
+/* Tabla de captura (inputs por fila): .sw-table-cards-form junto a
+   .sw-table-cards. Cada fila es una tarjeta de una sola columna y cada campo
+   ocupa todo el ancho. La primera celda (casilla "Incluir") queda como cabecera
+   de la tarjeta con su etiqueta al lado. Pone data-label="Incluir" en esa celda. */
+@media (max-width: 991.98px) {
+    .sw-table-cards-wrap .sw-table.sw-table-cards.sw-table-cards-form tbody tr {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .sw-table-cards-wrap .sw-table.sw-table-cards.sw-table-cards-form tbody tr > td:first-child {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .sw-table-cards-wrap .sw-table.sw-table-cards.sw-table-cards-form tbody tr > td:first-child::before {
+        content: attr(data-label);
+        order: 2;
+        margin: 0;
+        color: var(--bc);
+        font-size: var(--sw-text-base);
+        font-weight: var(--sw-font-semibold);
+    }
+
+    .sw-table-cards-wrap .sw-table-cards-form td .sw-input,
+    .sw-table-cards-wrap .sw-table-cards-form td .sw-select,
+    .sw-table-cards-wrap .sw-table-cards-form td .sw-textarea {
+        width: 100%;
+        min-height: 44px;
+    }
+
+    .sw-table-cards-wrap .sw-table-cards-form td input[type="checkbox"] {
+        width: 22px;
+        height: 22px;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+    .sw-table-cards-wrap .sw-table-cards-form tbody {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

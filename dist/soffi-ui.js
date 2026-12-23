@@ -1026,7 +1026,8 @@ window.addEventListener('pageshow', event => {
 });
 
 // Tablas que pasan a tarjetas (.sw-table-cards): copia cada encabezado a
-// data-label y marca la celda de acciones. Corre solo al cargar; si las filas
+// data-label, marca la celda de acciones y propaga .sw-table-cards-hide del <th>
+// a las celdas de su columna. Corre solo al cargar; si las filas
 // llegan por AJAX, llamar swLabelTableCards(contenedor) despues de insertarlas.
 function swLabelTableCards(root) {
   (root || document).querySelectorAll('.sw-table-cards').forEach(table => {
@@ -1036,8 +1037,12 @@ function swLabelTableCards(root) {
     const head = table.tHead && table.tHead.rows[table.tHead.rows.length - 1];
     if (!head) return;
     const labels = [];
+    const hidden = [];
     Array.from(head.cells).forEach(cell => {
-      for (let i = 0; i < cell.colSpan; i++) labels.push(cell.textContent.trim());
+      for (let i = 0; i < cell.colSpan; i++) {
+        hidden[labels.length] = cell.classList.contains('sw-table-cards-hide');
+        labels.push(cell.textContent.trim());
+      }
     });
 
     table.querySelectorAll('tbody tr, tfoot tr').forEach(row => {
@@ -1047,6 +1052,7 @@ function swLabelTableCards(root) {
         if (cell.colSpan === 1 && !cell.hasAttribute('data-label')) {
           cell.setAttribute('data-label', labels[index] || '');
         }
+        if (cell.colSpan === 1 && hidden[index]) cell.classList.add('sw-table-cards-hide');
         if (cell.querySelector('.sw-table-actions')) cell.classList.add('sw-table-cards-actions');
         index += cell.colSpan;
       });
