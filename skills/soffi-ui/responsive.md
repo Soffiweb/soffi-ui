@@ -32,7 +32,9 @@ Usando el markup estándar no hay que escribir nada para esto. No duplicarlo:
 - **Largo de la tarjeta:** título + 3 o 4 datos + estado + acciones. Con más de
   5 o 6 columnas, marcar las secundarias con `sw-table-cards-hide` (solo lo que
   también está en la ficha). Una tarjeta con 8 campos hace una pantalla de
-  22 filas de casi 7 000px.
+  22 filas de casi 7 000px. Dejar un número **par** de campos visibles: van de a
+  dos y uno impar queda solo en una fila (ocultar uno solo puede alargar la
+  lista). Medir el alto de la página antes y después.
 - **Filas por página:** 10 en celular. Paginar es mejor que una lista infinita
   de tarjetas.
 - **Filtros:** el buscador siempre visible; los demás dentro de
