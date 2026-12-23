@@ -728,3 +728,20 @@ function galCopy(btn) {
         setTimeout(function () { btn.innerHTML = original; }, 1500);
     });
 }
+
+// Demo del botón con carga: simula swSetLoading() durante 1.5 s. La galería no
+// carga soffi-ui.js; en una app real lo hace data-sw-loading.
+function galDemoLoading(button) {
+    if (button.disabled) return;
+    const html = button.innerHTML;
+    button.style.minWidth = button.offsetWidth + 'px';
+    button.innerHTML = '<span class="sw-spinner sw-spinner-sm sw-spinner-light" aria-hidden="true"></span> <span>Guardando…</span>';
+    button.setAttribute('aria-busy', 'true');
+    button.disabled = true;
+    setTimeout(() => {
+        button.innerHTML = html;
+        button.style.minWidth = '';
+        button.removeAttribute('aria-busy');
+        button.disabled = false;
+    }, 1500);
+}

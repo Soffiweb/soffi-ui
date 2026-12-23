@@ -913,6 +913,69 @@
             </div>
         </section>
 
+        <!-- ══════════════════ TABLA A TARJETAS ══════════════════ -->
+        <section id="tables-cards" class="gal-section">
+            <div class="gal-section-head">
+                <h2><i class="fa-solid fa-table-cells-large"></i> Tabla que pasa a tarjetas</h2>
+                <p><code>.sw-table-cards</code> en la tabla. Por debajo de 992px cada fila se ve como tarjeta (dos por fila en tablet); en escritorio no cambia. Reduce el ancho de la ventana para verlo.</p>
+            </div>
+            <div class="gal-preview gal-preview-tight">
+                <div class="sw-table-wrap sw-table-cards-wrap">
+                    <table class="sw-table sw-table-cards">
+                        <thead>
+                            <tr><th>Empleado</th><th>Departamento</th><th>Salario</th><th>Estado</th><th class="text-center">Acciones</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td data-label="Empleado"><span class="sw-table-title">Ana Torres</span><span class="sw-table-subtitle">ana@empresa.com</span></td>
+                                <td data-label="Departamento">Contabilidad</td>
+                                <td data-label="Salario" class="sw-money">$1,250.00</td>
+                                <td data-label="Estado"><span class="sw-badge sw-badge-success">Activo</span></td>
+                                <td data-label="Acciones" class="text-center sw-table-cards-actions"><div class="sw-table-actions"><button class="sw-bico sw-bico-edit" aria-label="Editar"><i class="fa-solid fa-pen"></i></button><button class="sw-bico sw-bico-delete" aria-label="Desactivar"><i class="fa-solid fa-ban"></i></button></div></td>
+                            </tr>
+                            <tr>
+                                <td data-label="Empleado"><span class="sw-table-title">Juan Pérez</span><span class="sw-table-subtitle">juan@empresa.com</span></td>
+                                <td data-label="Departamento">Recursos Humanos</td>
+                                <td data-label="Salario" class="sw-money">$980.00</td>
+                                <td data-label="Estado"><span class="sw-badge sw-badge-warning">Pendiente</span></td>
+                                <td data-label="Acciones" class="text-center sw-table-cards-actions"><div class="sw-table-actions"><button class="sw-bico sw-bico-edit" aria-label="Editar"><i class="fa-solid fa-pen"></i></button><button class="sw-bico sw-bico-delete" aria-label="Desactivar"><i class="fa-solid fa-ban"></i></button></div></td>
+                            </tr>
+                            <tr>
+                                <td data-label="Empleado"><span class="sw-table-title">Marta Ruiz</span><span class="sw-table-subtitle">marta@empresa.com</span></td>
+                                <td data-label="Departamento">Transporte</td>
+                                <td data-label="Salario" class="sw-money">$2,590.00</td>
+                                <td data-label="Estado"><span class="sw-badge sw-badge-error">Inactivo</span></td>
+                                <td data-label="Acciones" class="text-center sw-table-cards-actions"><div class="sw-table-actions"><button class="sw-bico sw-bico-edit" aria-label="Editar"><i class="fa-solid fa-pen"></i></button><button class="sw-bico sw-bico-delete" aria-label="Desactivar"><i class="fa-solid fa-ban"></i></button></div></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <details class="gal-code">
+                <summary><i class="fa-solid fa-chevron-right"></i> Código</summary>
+                <div class="gal-code-body">
+                    <button class="gal-copy-btn" onclick="galCopy(this)"><i class="fa-regular fa-copy"></i> Copiar</button>
+                    <pre><code>&lt;div class="sw-table-wrap"&gt;
+    &lt;table class="sw-table sw-table-cards"&gt;
+        &lt;thead&gt;
+            &lt;tr&gt;&lt;th&gt;Empleado&lt;/th&gt;&lt;th&gt;Departamento&lt;/th&gt;&lt;th&gt;Estado&lt;/th&gt;&lt;th&gt;Acciones&lt;/th&gt;&lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+            &lt;tr&gt;
+                &lt;td&gt;Ana Torres&lt;/td&gt;
+                &lt;td&gt;Contabilidad&lt;/td&gt;
+                &lt;td&gt;&lt;span class="sw-badge sw-badge-success"&gt;Activo&lt;/span&gt;&lt;/td&gt;
+                &lt;td&gt;&lt;div class="sw-table-actions"&gt;...&lt;/div&gt;&lt;/td&gt;
+            &lt;/tr&gt;
+        &lt;/tbody&gt;
+    &lt;/table&gt;
+&lt;/div&gt;
+&lt;!-- soffi-ui.js agrega data-label y .sw-table-cards-wrap al cargar.
+     Si las filas llegan por AJAX: swLabelTableCards(contenedor). --&gt;</code></pre>
+                </div>
+            </details>
+        </section>
+
         <!-- ══════════════════ ROL SUMMARY ══════════════════ -->
 
         <!-- ══════════════════ PAGINATION ══════════════════ -->
