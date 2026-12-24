@@ -12,6 +12,8 @@ Bootstrap ni ningún otro framework CSS.
 - Si falta una pieza reusable, crearla en `src/components/<familia>.css` del paquete, publicar assets y luego usarla como `sw-*`.
 - El controller prepara filtros, paginación, resúmenes, totales y datos auxiliares. No consultar DB, modelos ni utilidades desde Blade.
 - Usar paginación en listados que puedan crecer. Mantener filtros con `appends(request()->query())`.
+- `$filtrosActivos` es la cantidad de filtros con valor (sin contar el buscador); lo calcula el controller.
+- Aplicar [responsive.md](responsive.md) y [ux.md](ux.md) en toda vista.
 - Validar antes de terminar: `php artisan view:cache`, `php artisan view:clear`, `git diff --check`.
 
 ## Patrón 1: CRUD/Listado
@@ -31,7 +33,7 @@ Bootstrap ni ningún otro framework CSS.
                 <h1 class="sw-page-title">Entidad</h1>
                 <p class="sw-page-subtitle">Texto breve de administración.</p>
             </div>
-            <div class="sw-crud-actions">
+            <div class="sw-crud-actions sw-crud-actions-row">
                 <button class="sw-btn sw-btn-primary sw-btn-sm" type="button" onclick="swOpenModal('abrirmodalEntidad')">
                     <i class="fa fa-plus"></i>
                     <span>Agregar</span>
@@ -54,11 +56,20 @@ Bootstrap ni ningún otro framework CSS.
                                 <input type="text" name="buscarTexto" id="buscarTexto" class="sw-input sw-input-has-icon" value="{{ $buscarTexto ?? '' }}">
                             </div>
                         </div>
-                        <div class="sw-list-filter-control">
-                            <label class="sw-list-search-label" for="estado">Estado</label>
-                            <select name="estado" id="estado" class="sw-select">
-                                <option value="">Todos</option>
-                            </select>
+                        {{-- En celular los filtros se pliegan; abrir si hay alguno activo --}}
+                        <button type="button" class="sw-btn sw-btn-light sw-list-filters-toggle"
+                                data-sw-collapse data-target="#filtrosEntidad"
+                                aria-controls="filtrosEntidad" aria-expanded="{{ $filtrosActivos ? 'true' : 'false' }}">
+                            <span>Filtros @if($filtrosActivos)<span class="sw-list-filters-count">{{ $filtrosActivos }}</span>@endif</span>
+                            <i class="fa fa-chevron-down sw-list-filters-chevron" aria-hidden="true"></i>
+                        </button>
+                        <div id="filtrosEntidad" class="sw-list-filters-panel collapse {{ $filtrosActivos ? 'show' : '' }}">
+                            <div class="sw-list-filter-control">
+                                <label class="sw-list-search-label" for="estado">Estado</label>
+                                <select name="estado" id="estado" class="sw-select">
+                                    <option value="">Todos</option>
+                                </select>
+                            </div>
                         </div>
                         <div class="sw-list-filter-actions">
                             <button type="submit" class="sw-btn sw-btn-primary sw-btn-sm">
@@ -74,8 +85,8 @@ Bootstrap ni ningún otro framework CSS.
                 </div>
             </div>
 
-            <div class="sw-table-wrap sw-list-table-wrap">
-                <table class="sw-table sw-table-min-xl">
+            <div class="sw-table-wrap sw-list-table-wrap sw-table-cards-wrap">
+                <table class="sw-table sw-table-min-xl sw-table-cards">
                     <thead>
                         <tr>
                             <th>Nombre</th>
@@ -335,7 +346,7 @@ Y desde la vista:
             </button>
         </div>
 
-        <form action="{{ route('modulo.store') }}" method="post" class="needs-validation" novalidate>
+        <form action="{{ route('modulo.store') }}" method="post" class="needs-validation" novalidate data-sw-loading="Guardando…">
             @csrf
             @php($formIdPrefix = 'modulo-create')
             @include('modulo.form')
@@ -355,7 +366,7 @@ roto en silencio.
 | Grid             | `sw-row` + `sw-col-4/6/8/12`                                       |
 | Espaciado        | `sw-mb-*`, `sw-mt-*`, `sw-py-*`, `sw-px-4`, `sw-p-0`               |
 | Flex             | `sw-d-flex`, `sw-flex-column`, `sw-justify-content-*`, `sw-align-items-*` |
-| Responsive       | `sw-flex-md-row`, `sw-align-items-md-center`, `sw-mb-lg-0`         |
+| Responsive       | ver [responsive.md](responsive.md); utilidades `sw-flex-md-row`, `sw-align-items-md-center`, `sw-mb-lg-0` |
 | Alineación texto | `sw-text-left/center/right` (los sin prefijo están aliasados)      |
 | Modales          | `sw-modal-backdrop` + `swOpenModal()` / `swCloseModal()`           |
 | Tabs             | `sw-panel-tabs` + `swActivateTab(event, this)`                     |

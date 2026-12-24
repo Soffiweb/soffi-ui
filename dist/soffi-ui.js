@@ -785,6 +785,7 @@ function swValidationMessage(field) {
 function swValidateField(field) {
   const valid = field.checkValidity();
   field.classList.toggle('sw-error', !valid);
+  field.setAttribute('aria-invalid', valid ? 'false' : 'true');
 
   const authGroup = field.closest('.sw-auth-input-group');
   if (authGroup) swSyncAuthInputGroup(authGroup);
@@ -806,11 +807,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     form.addEventListener('submit', event => {
       let formValid = true;
+      let firstInvalid = null;
       fields.forEach(field => {
         if (!swValidateField(field)) {
           formValid = false;
+          firstInvalid = firstInvalid || field;
         }
       });
+      if (firstInvalid) firstInvalid.focus();
 
       if (!formValid) {
         event.preventDefault();
@@ -958,3 +962,102 @@ document.addEventListener('input', event => {
 });
 
 document.addEventListener('DOMContentLoaded', () => swRefreshCounters());
+
+// Carga en botones — <form data-sw-loading="Guardando…">. Al enviar, el boton
+// muestra el spinner con ese texto y un segundo envio se ignora. Los envios
+// invalidos no llegan aqui (.needs-validation corta la propagacion) y los que
+// abren otra pestaña (target="_blank", PDF) se dejan igual. En envios por
+// fetch/AJAX llamar swSetLoading(boton, true, 'Guardando…') y al terminar
+// swSetLoading(boton, false).
+function swSetLoading(button, loading, text) {
+  if (!button) return;
+
+  if (loading) {
+    if (button.swLoadingNodes) return;
+    const dark = /\bsw-btn-(primary|accent|error|success|info|warning)\b/.test(button.className);
+    const spinner = document.createElement('span');
+    spinner.className = 'sw-spinner sw-spinner-sm' + (dark ? ' sw-spinner-light' : '');
+    spinner.setAttribute('aria-hidden', 'true');
+    const label = document.createElement('span');
+    label.textContent = text || 'Cargando…';
+
+    button.style.minWidth = button.offsetWidth + 'px';
+    button.swLoadingNodes = Array.from(button.childNodes);
+    button.swLoadingNodes.forEach(node => node.remove());
+    button.append(spinner, label);
+    button.setAttribute('aria-busy', 'true');
+    button.disabled = true;
+    return;
+  }
+
+  if (!button.swLoadingNodes) return;
+  Array.from(button.childNodes).forEach(node => node.remove());
+  button.append(...button.swLoadingNodes);
+  button.swLoadingNodes = null;
+  button.style.minWidth = '';
+  button.removeAttribute('aria-busy');
+  button.disabled = false;
+}
+
+document.addEventListener('submit', event => {
+  const form = event.target;
+  if (event.defaultPrevented || !form.dataset || form.dataset.swLoading === undefined) return;
+
+  const button = event.submitter || form.querySelector('[type="submit"]');
+  const target = (button && button.getAttribute('formtarget')) || form.getAttribute('target');
+  if (target === '_blank') return;
+
+  if (form.swSubmitting) {
+    event.preventDefault();
+    return;
+  }
+  form.swSubmitting = true;
+  // Un tick despues: un boton deshabilitado durante el submit no envia su name/value.
+  setTimeout(() => swSetLoading(button, true, form.dataset.swLoading), 0);
+});
+
+// Al volver con "Atras" el navegador puede restaurar la pagina con el boton cargando.
+window.addEventListener('pageshow', event => {
+  if (!event.persisted) return;
+  document.querySelectorAll('form[data-sw-loading]').forEach(form => {
+    form.swSubmitting = false;
+    form.querySelectorAll('[aria-busy="true"]').forEach(button => swSetLoading(button, false));
+  });
+});
+
+// Tablas que pasan a tarjetas (.sw-table-cards): copia cada encabezado a
+// data-label, marca la celda de acciones y propaga .sw-table-cards-hide del <th>
+// a las celdas de su columna. Corre solo al cargar; si las filas
+// llegan por AJAX, llamar swLabelTableCards(contenedor) despues de insertarlas.
+function swLabelTableCards(root) {
+  (root || document).querySelectorAll('.sw-table-cards').forEach(table => {
+    const wrap = table.closest('.sw-table-wrap');
+    if (wrap) wrap.classList.add('sw-table-cards-wrap');
+
+    const head = table.tHead && table.tHead.rows[table.tHead.rows.length - 1];
+    if (!head) return;
+    const labels = [];
+    const hidden = [];
+    Array.from(head.cells).forEach(cell => {
+      for (let i = 0; i < cell.colSpan; i++) {
+        hidden[labels.length] = cell.classList.contains('sw-table-cards-hide');
+        labels.push(cell.textContent.trim());
+      }
+    });
+
+    table.querySelectorAll('tbody tr, tfoot tr').forEach(row => {
+      if (row.cells.length === 1 && row.cells[0].colSpan > 1) row.classList.add('sw-table-cards-full');
+      let index = 0;
+      Array.from(row.cells).forEach(cell => {
+        if (cell.colSpan === 1 && !cell.hasAttribute('data-label')) {
+          cell.setAttribute('data-label', labels[index] || '');
+        }
+        if (cell.colSpan === 1 && hidden[index]) cell.classList.add('sw-table-cards-hide');
+        if (cell.querySelector('.sw-table-actions')) cell.classList.add('sw-table-cards-actions');
+        index += cell.colSpan;
+      });
+    });
+  });
+}
+
+document.addEventListener('DOMContentLoaded', () => swLabelTableCards());

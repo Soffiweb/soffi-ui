@@ -10,12 +10,15 @@ soffi-ui/
 ├── agents.md
 ├── getting-started.md
 ├── auth.md
+├── classes.md
 ├── compat.md
 ├── components.md
 ├── js.md
 ├── laravel.md
 ├── layout.md
+├── responsive.md
 ├── tokens.md
+├── ux.md
 └── view-patterns.md
 ```
 

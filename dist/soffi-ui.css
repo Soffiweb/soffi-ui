@@ -1,4 +1,4 @@
-/*! Soffi UI 1.5.0 — fuente unica de estilos Soffiweb.
+/*! Soffi UI 1.6.0 — fuente unica de estilos Soffiweb.
  * Generado por scripts/build.php. NO EDITAR: el proximo build lo sobrescribe.
  * Piso de navegador: Chrome/Edge 109 · Firefox 115 ESR · Safari 15.6
  */
@@ -3387,6 +3387,19 @@ body {
     font-weight: 600;
 }
 
+/* Safari en iPhone acerca la pantalla al enfocar un campo con letra menor a
+   16px y no la vuelve a alejar. Solo aplica a pantallas tactiles. */
+@media (max-width: 991.98px) and (pointer: coarse) {
+    .sw-input,
+    .sw-select,
+    .sw-textarea,
+    .sw-form-compact .sw-input,
+    .sw-form-compact .sw-select,
+    .sw-form-compact .sw-textarea {
+        font-size: var(--sw-text-lg);
+    }
+}
+
 /* ===== src/components/grid.css ===== */
 /* Grid propio (.sw-row / .sw-col-*) y sus @media
    Extraído de Sofficon soffi-ui/src/core/components.css (verificado: color-mix con fallback estático) */
@@ -3912,6 +3925,29 @@ body.sw-modal-open {
 .sw-modal .sw-form-actions {
     padding-top: 14px;
     border-top: 1px solid var(--dv);
+}
+
+/* Modal a pantalla completa en celular (opt-in): .sw-modal-mobile-full junto a
+   .sw-modal. Por debajo de 576px ocupa toda la ventana, sin margen, para que un
+   formulario largo tenga el mayor espacio posible y un solo scroll. El boton de
+   guardar sigue al final del formulario: un pie fijo quedaria bajo el teclado.
+   El margen negativo cancela el padding de 24px del backdrop. */
+@media (max-width: 575.98px) {
+    .sw-modal.sw-modal-mobile-full {
+        width: calc(100% + 48px);
+        max-width: none;
+        min-height: 100vh;
+        max-height: none;
+        margin: -24px;
+        border-width: 0;
+        border-radius: 0;
+    }
+
+    @supports (height: 100dvh) {
+        .sw-modal.sw-modal-mobile-full {
+            min-height: 100dvh;
+        }
+    }
 }
 
 /* ===== src/components/navigation.css ===== */
@@ -6868,6 +6904,204 @@ html[data-sw-sidebar-mode="auto"] .sw-sb-brand-logo {
     bottom: 0;
     z-index: 3;
     width: 1%;
+}
+
+/* Tabla que pasa a tarjetas por debajo de 992px. Opt-in: .sw-table-cards en la
+   tabla y .sw-table-cards-wrap en su contenedor. swLabelTableCards() copia el
+   texto de cada encabezado a data-label y marca la celda de acciones, asi que
+   no hay que tocar cada <td>. La primera celda es el titulo de la tarjeta;
+   .sw-table-cards-full hace que una celda ocupe todo el ancho.
+   Vive al final del archivo: pisa a la tabla base, sticky y totales. */
+@media (max-width: 991.98px) {
+    .sw-table-wrap.sw-table-cards-wrap,
+    [data-theme="dark"] .sw-table-wrap.sw-table-cards-wrap {
+        max-height: none;
+        overflow: visible;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+    }
+
+    .sw-table-cards-wrap .sw-table.sw-table-cards,
+    .sw-table-cards-wrap .sw-table-cards tbody,
+    .sw-table-cards-wrap .sw-table-cards tfoot {
+        display: block;
+        min-width: 0;
+    }
+
+    /* Se oculta a la vista, no a los lectores de pantalla. */
+    .sw-table-cards-wrap .sw-table-cards thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    .sw-table-cards-wrap .sw-table-cards tbody tr,
+    .sw-table-cards-wrap .sw-table-cards tfoot tr {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px 14px;
+        align-content: start;
+        margin-bottom: 12px;
+        padding: 14px;
+        border: var(--brd-s);
+        border-radius: var(--rl);
+        background: var(--tbg);
+        box-shadow: var(--sh-sm);
+    }
+
+    .sw-table-cards-wrap .sw-table.sw-table-cards tbody tr td,
+    .sw-table-cards-wrap .sw-table.sw-table-cards tfoot tr td,
+    .sw-table-cards-wrap .sw-table.sw-table-cards tfoot tr th {
+        display: block;
+        position: static;
+        width: auto;
+        min-width: 0;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        font-size: var(--sw-text-base);
+        text-align: left;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .sw-table-cards-wrap .sw-table.sw-table-cards tbody tr td::before,
+    .sw-table-cards-wrap .sw-table.sw-table-cards tfoot tr td::before {
+        content: attr(data-label);
+        display: block;
+        position: static;
+        width: auto;
+        margin-bottom: 2px;
+        background: none;
+        color: var(--bc3);
+        font-size: var(--sw-text-xs);
+        font-weight: var(--sw-font-semibold);
+    }
+
+    .sw-table-cards-wrap .sw-table.sw-table-cards tr > td:first-child,
+    .sw-table-cards-wrap .sw-table.sw-table-cards tr > th:first-child,
+    .sw-table-cards-wrap .sw-table.sw-table-cards tr > [colspan],
+    .sw-table-cards-wrap .sw-table.sw-table-cards tr > .sw-table-cards-full,
+    .sw-table-cards-wrap .sw-table.sw-table-cards tr > .sw-table-cards-actions {
+        grid-column: 1 / -1;
+    }
+
+    .sw-table-cards-wrap .sw-table.sw-table-cards tbody tr > td:first-child {
+        font-weight: var(--sw-font-bold);
+    }
+
+    .sw-table-cards-wrap .sw-table.sw-table-cards tbody tr > td:first-child::before,
+    .sw-table-cards-wrap .sw-table.sw-table-cards tbody tr > [colspan]::before,
+    .sw-table-cards-wrap .sw-table.sw-table-cards tbody tr > .sw-table-cards-actions::before {
+        content: none;
+    }
+
+    .sw-table-cards-wrap .sw-table-cards .sw-table-title,
+    .sw-table-cards-wrap .sw-table-cards .sw-table-subtitle {
+        max-width: none;
+        overflow: visible;
+        white-space: normal;
+    }
+
+    .sw-table-cards-wrap .sw-table.sw-table-cards tbody tr > .sw-table-cards-actions {
+        padding-top: 12px;
+        border-top: 1px solid var(--dv);
+    }
+
+    .sw-table-cards-wrap .sw-table-cards-actions .sw-table-actions {
+        display: flex;
+        gap: 8px;
+    }
+
+    .sw-table-cards-wrap .sw-table-cards-actions .sw-table-actions > * {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+
+    .sw-table-cards-wrap .sw-table-cards-actions .sw-bico {
+        width: 100%;
+        height: 44px;
+    }
+}
+
+/* Tablet: dos tarjetas por fila. */
+@media (min-width: 768px) and (max-width: 991.98px) {
+    .sw-table-cards-wrap .sw-table-cards tbody {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .sw-table-cards-wrap .sw-table-cards tbody tr {
+        margin-bottom: 0;
+    }
+
+    .sw-table-cards-wrap .sw-table-cards tbody tr.sw-table-cards-full {
+        grid-column: 1 / -1;
+    }
+
+    .sw-table-cards-wrap .sw-table-cards tfoot tr {
+        margin-top: 14px;
+    }
+}
+
+/* Columna secundaria: .sw-table-cards-hide en su <th>. En tarjeta se oculta de
+   la vista (por debajo de 992px); en escritorio se ve igual. swLabelTableCards()
+   copia la marca a las celdas de esa columna. Solo para datos que tambien estan
+   en la ficha del registro; nunca para estado ni acciones. */
+@media (max-width: 991.98px) {
+    .sw-table-cards-wrap .sw-table.sw-table-cards tbody tr > .sw-table-cards-hide,
+    .sw-table-cards-wrap .sw-table.sw-table-cards tfoot tr > .sw-table-cards-hide {
+        display: none;
+    }
+}
+
+/* Tabla de captura (inputs por fila): .sw-table-cards-form junto a
+   .sw-table-cards. Cada fila es una tarjeta de una sola columna y cada campo
+   ocupa todo el ancho. La primera celda (casilla "Incluir") queda como cabecera
+   de la tarjeta con su etiqueta al lado. Pone data-label="Incluir" en esa celda. */
+@media (max-width: 991.98px) {
+    .sw-table-cards-wrap .sw-table.sw-table-cards.sw-table-cards-form tbody tr {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .sw-table-cards-wrap .sw-table.sw-table-cards.sw-table-cards-form tbody tr > td:first-child {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .sw-table-cards-wrap .sw-table.sw-table-cards.sw-table-cards-form tbody tr > td:first-child::before {
+        content: attr(data-label);
+        order: 2;
+        margin: 0;
+        color: var(--bc);
+        font-size: var(--sw-text-base);
+        font-weight: var(--sw-font-semibold);
+    }
+
+    .sw-table-cards-wrap .sw-table-cards-form td .sw-input,
+    .sw-table-cards-wrap .sw-table-cards-form td .sw-select,
+    .sw-table-cards-wrap .sw-table-cards-form td .sw-textarea {
+        width: 100%;
+        min-height: 44px;
+    }
+
+    .sw-table-cards-wrap .sw-table-cards-form td input[type="checkbox"] {
+        width: 22px;
+        height: 22px;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+    .sw-table-cards-wrap .sw-table-cards-form tbody {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }
 
 /* ===== src/components/tabs.css ===== */

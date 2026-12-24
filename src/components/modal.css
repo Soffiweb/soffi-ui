@@ -100,3 +100,26 @@ body.sw-modal-open {
     padding-top: 14px;
     border-top: 1px solid var(--dv);
 }
+
+/* Modal a pantalla completa en celular (opt-in): .sw-modal-mobile-full junto a
+   .sw-modal. Por debajo de 576px ocupa toda la ventana, sin margen, para que un
+   formulario largo tenga el mayor espacio posible y un solo scroll. El boton de
+   guardar sigue al final del formulario: un pie fijo quedaria bajo el teclado.
+   El margen negativo cancela el padding de 24px del backdrop. */
+@media (max-width: 575.98px) {
+    .sw-modal.sw-modal-mobile-full {
+        width: calc(100% + 48px);
+        max-width: none;
+        min-height: 100vh;
+        max-height: none;
+        margin: -24px;
+        border-width: 0;
+        border-radius: 0;
+    }
+
+    @supports (height: 100dvh) {
+        .sw-modal.sw-modal-mobile-full {
+            min-height: 100dvh;
+        }
+    }
+}

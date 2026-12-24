@@ -75,6 +75,7 @@ const GAL_SIDEBAR_GROUPS = [
     ['Utilidades', [
         ['utilidades/dropdown.html#dropdown', 'fa-caret-down', 'Dropdown'],
         ['utilidades/spinner.html#spinner', 'fa-spinner', 'Spinner'],
+        ['utilidades/spinner.html#boton-carga', 'fa-spinner', 'Botón con carga'],
         ['utilidades/tooltip.html#tooltip', 'fa-comment', 'Tooltip'],
         ['utilidades/switch.html#switch', 'fa-toggle-on', 'Switch'],
         ['utilidades/skeleton.html#skeleton', 'fa-align-left', 'Skeleton'],
@@ -83,6 +84,8 @@ const GAL_SIDEBAR_GROUPS = [
     ]],
     ['Datos', [
         ['datos/tablas.html#tables', 'fa-table', 'Tablas'],
+        ['datos/tablas.html#tables-cards', 'fa-table-cells-large', 'Tabla a tarjetas'],
+        ['datos/tablas.html#tables-cards-form', 'fa-pen-to-square', 'Tabla de captura'],
         ['datos/rol.html#rol-summary', 'fa-id-card', 'Resumen de rol'],
         ['datos/paginacion.html#pagination', 'fa-ellipsis', 'Paginación'],
     ]],
@@ -727,4 +730,21 @@ function galCopy(btn) {
         btn.innerHTML = '<i class="fa-solid fa-check"></i> Copiado';
         setTimeout(function () { btn.innerHTML = original; }, 1500);
     });
+}
+
+// Demo del botón con carga: simula swSetLoading() durante 1.5 s. La galería no
+// carga soffi-ui.js; en una app real lo hace data-sw-loading.
+function galDemoLoading(button) {
+    if (button.disabled) return;
+    const html = button.innerHTML;
+    button.style.minWidth = button.offsetWidth + 'px';
+    button.innerHTML = '<span class="sw-spinner sw-spinner-sm sw-spinner-light" aria-hidden="true"></span> <span>Guardando…</span>';
+    button.setAttribute('aria-busy', 'true');
+    button.disabled = true;
+    setTimeout(() => {
+        button.innerHTML = html;
+        button.style.minWidth = '';
+        button.removeAttribute('aria-busy');
+        button.disabled = false;
+    }, 1500);
 }

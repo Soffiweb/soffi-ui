@@ -99,12 +99,13 @@
         <section id="modal" class="gal-section">
             <div class="gal-section-head">
                 <h2><i class="fa-regular fa-window-restore"></i> Modal</h2>
-                <p><code>.sw-modal-sm</code>, <code>.sw-modal</code> y <code>.sw-modal-lg</code> cubren confirmaciones, formularios y contenido amplio. <code>swOpenModal(id)</code> gestiona foco, Escape y backdrop sin Bootstrap.</p>
+                <p><code>.sw-modal-sm</code>, <code>.sw-modal</code> y <code>.sw-modal-lg</code> cubren confirmaciones, formularios y contenido amplio. Con <code>.sw-modal-mobile-full</code> el modal ocupa toda la pantalla por debajo de 576px (ábrelo en una ventana angosta). <code>swOpenModal(id)</code> gestiona foco, Escape y backdrop sin Bootstrap.</p>
             </div>
             <div class="gal-preview">
                 <button class="sw-btn sw-btn-primary" onclick="galOpenModal('gal-demo-modal')"><i class="fa-regular fa-window-restore"></i> Estándar</button>
                 <button class="sw-btn sw-btn-ghost" onclick="galOpenModal('gal-demo-modal-sm')"><i class="fa-solid fa-check"></i> Pequeño</button>
                 <button class="sw-btn sw-btn-ghost" onclick="galOpenModal('gal-demo-modal-lg')"><i class="fa-solid fa-expand"></i> Grande</button>
+                <button class="sw-btn sw-btn-ghost" onclick="galOpenModal('gal-demo-modal-full')"><i class="fa-solid fa-mobile-screen"></i> Pantalla completa en celular</button>
             </div>
             <details class="gal-code">
                 <summary><i class="fa-solid fa-chevron-right"></i> Código</summary>
@@ -167,6 +168,24 @@
                     </div>
                 </div>
             </div>
+
+            <div class="sw-modal-backdrop" id="gal-demo-modal-full" aria-hidden="true">
+                <div class="sw-modal sw-modal-lg sw-modal-mobile-full" role="dialog" aria-modal="true" aria-labelledby="gal-demo-modal-full-title" tabindex="-1">
+                    <div class="sw-modal-title" id="gal-demo-modal-full-title">
+                        Actualizar depósito
+                        <button type="button" class="sw-modal-close" onclick="galCloseModal('gal-demo-modal-full')" aria-label="Cerrar"><span aria-hidden="true">&times;</span></button>
+                    </div>
+                    <div class="sw-field">
+                        <label class="sw-label" for="gal-full-obs">Observación</label>
+                        <input type="text" class="sw-input" id="gal-full-obs" value="Ahorro enero 2021">
+                    </div>
+                    <div class="sw-form-actions">
+                        <button type="button" class="sw-btn sw-btn-ghost" onclick="galCloseModal('gal-demo-modal-full')">Cerrar</button>
+                        <button type="button" class="sw-btn sw-btn-primary" onclick="galCloseModal('gal-demo-modal-full')">Guardar</button>
+                    </div>
+                </div>
+            </div>
+
 
             <div class="sw-modal-backdrop" id="gal-demo-modal-sm" data-modal-backdrop="static" data-modal-escape="false" aria-hidden="true">
                 <div class="sw-modal sw-modal-sm" role="dialog" aria-modal="true" aria-labelledby="gal-demo-modal-sm-title" tabindex="-1">
