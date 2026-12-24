@@ -3,6 +3,7 @@
 
 .sw-tabs {
     display: flex;
+    flex-wrap: wrap;
     border-bottom: var(--brd);
     margin-bottom: 18px;
 }

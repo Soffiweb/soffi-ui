@@ -94,6 +94,16 @@ todo el ancho. Ver `components.md`.
 - En pantalla chica, primero los totales y después el detalle.
 - Ofrecer PDF o Excel para el detalle ancho en vez de forzarlo en la pantalla.
 
+## Tabs y botones de cabecera
+
+- **Nombres cortos:** una o dos palabras. El título de la pantalla ya dice de
+  qué se trata: "Cuentas" y "Por socio", no "Listado de cuentas" y "Resumen por
+  socio". En botones: "Agregar", "Nuevo", "PDF".
+- **Muchos tabs** (4, 6 o más): se quedan todos a la vista y pasan a otra fila.
+  `sw-tabs` y `sw-panel-tabs` lo hacen solos; no agregar scroll lateral ni
+  esconderlos en un menú.
+- Comprobar a 320px que ningún texto se salga de su botón o tab.
+
 ## Reglas generales
 
 - **Nada desborda de lado.** El único scroll horizontal permitido es dentro de
