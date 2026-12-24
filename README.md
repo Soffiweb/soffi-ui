@@ -6,7 +6,7 @@ Fuente única de estilos de las apps Soffiweb: **gesnom**, **SoffiFac**,
 CSS y JS plano. Sin Bootstrap, sin Popper, sin jQuery, sin Tailwind, sin Vue.
 **Sin Node**: el build es PHP.
 
-- **565 clases** `sw-*` — componentes base, utilidades y layout Soffiweb
+- **630 clases** `sw-*` — componentes base, utilidades y layout Soffiweb
 - **57 funciones** JS vanilla (modales, tabs, collapse, validación, tema, sidebar…)
 - Tema claro y oscuro
 - Piso de navegador: **Chrome/Edge 109 · Firefox 115 ESR · Safari 15.6**
@@ -45,6 +45,29 @@ php artisan vendor:publish --tag=soffi-ui --force
 
 La versión queda fijada en `composer.lock`, así que siempre se sabe qué tiene
 cada app — que es exactamente lo que faltaba antes.
+
+## Relación con SoffiSkills
+
+La skill `skills/soffi-ui/` se mantiene únicamente en este repositorio y viaja
+con la misma versión que los componentes. SoffiSkills la registra como externa
+en su catálogo; no mantiene una segunda copia ni la instala con su instalador.
+
+SoffiSkills mantiene las reglas generales de arquitectura, código y verificación,
+además de los procedimientos `vista-previa-ui` y `revision-ui`. Esos procedimientos
+consultan esta skill para tokens, componentes, responsive, UX y compatibilidad.
+No es necesario copiar esas skills a este paquete para distribuir Soffi UI.
+
+En una app con el paquete instalado, publicar también la skill:
+
+```bash
+php artisan vendor:publish --tag=soffi-ui-skills --force
+```
+
+Repetir ese comando después de actualizar el paquete, junto al publish de assets.
+Publica el bundle completo en `.claude/skills/soffi-ui/` y
+`.agents/skills/soffi-ui/`, desde la versión fijada en `composer.lock`.
+Las copias publicadas no se editan: los cambios visuales y su documentación
+se hacen juntos aquí. Las reglas generales se cambian en SoffiSkills.
 
 ## Documentación pública
 
@@ -133,4 +156,4 @@ php scripts/check-skills.php                       # skill vs código
 
 - Retrofit de los `font-size` heredados en Sofficon, con QA visual por pantalla.
 - Publicar los artefactos actualizados en las apps consumidoras.
-- Sin tests visuales. 565 clases, dos temas, ningún snapshot.
+- Sin tests visuales. 630 clases, dos temas, ningún snapshot.

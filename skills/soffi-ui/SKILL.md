@@ -13,7 +13,12 @@ metadata:
 ## La fuente única
 
 El paquete **`soffiweb/soffi-ui`** es la verdad absoluta del sistema visual.
-Esta skill se genera desde ahí y viaja con él.
+Esta skill se mantiene en ese paquete y viaja con él.
+
+SoffiSkills la registra como externa; no mantiene otra copia. Sus skills de
+arquitectura, código y verificación son independientes. `vista-previa-ui` y
+`revision-ui` definen procedimientos y consultan aquí las reglas visuales;
+se instalan desde SoffiSkills solo cuando la tarea los necesita.
 
 Antes de crear o refactorizar vistas, leer las fuentes del paquete:
 
@@ -45,7 +50,7 @@ Primeros pasos para crear agentes, instalar la skill y usar estilos: leer
 | Entorno | Ruta esperada | Activación |
 |---|---|---|
 | Claude Code | `.claude/skills/soffi-ui/` | `$soffi-ui` o tarea de UI que coincida con la descripción |
-| Codex en un repositorio | `.codex/skills/soffi-ui/` | `$soffi-ui` o coincidencia semántica |
+| Codex en un repositorio | `.agents/skills/soffi-ui/` | `$soffi-ui` o coincidencia semántica |
 | OpenAI Agent Skills | `.agents/skills/soffi-ui/` | registro del directorio padre como capability directory |
 
 `CLAUDE.md` y `AGENTS.md` contienen reglas del repositorio. Esta skill contiene
@@ -78,8 +83,11 @@ php artisan vendor:publish --tag=soffi-ui-skills --force  # esta skill
 Para actualizar: `composer update soffiweb/soffi-ui` y repetir los publish con
 `--force`. La versión queda fijada en `composer.lock`.
 
-Para Codex repo-scoped, conservar además la carpeta en
-`.codex/skills/soffi-ui/`. No publicar una copia parcial.
+Para Codex, usar la carpeta `.agents/skills/soffi-ui/` publicada por el paquete,
+igual que el destino del instalador de SoffiSkills. No mantener otra copia en
+`.codex/skills/soffi-ui/` ni editar las copias publicadas. Los cambios se hacen
+en este paquete y se distribuyen con su versión, nunca desde una skill más
+reciente que la librería instalada en la app.
 
 ## Regla maestra
 

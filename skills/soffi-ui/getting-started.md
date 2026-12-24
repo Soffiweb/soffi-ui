@@ -5,13 +5,24 @@
 La skill es el procedimiento visual reusable. Las políticas del proyecto viven
 en `CLAUDE.md` y `AGENTS.md`; no se duplican aquí.
 
-Distribuir toda la carpeta `skills/soffi-ui/`:
+Desde la app con `soffiweb/soffi-ui` instalado por Composer, publicar la skill:
+
+```bash
+php artisan vendor:publish --tag=soffi-ui-skills --force
+```
+
+El comando distribuye toda la carpeta `skills/soffi-ui/` del paquete instalado:
 
 ```text
 .claude/skills/soffi-ui/   # Claude Code
-.codex/skills/soffi-ui/    # Codex dentro del repositorio
-.agents/skills/soffi-ui/   # Agent Skills compatible
+.agents/skills/soffi-ui/   # Codex / Agent Skills
 ```
+
+Repetir la publicación después de actualizar el paquete. No editar las copias
+publicadas ni mantener una segunda copia para Codex en `.codex/skills/`.
+SoffiSkills registra esta skill como externa y mantiene por separado los
+procedimientos opcionales `vista-previa-ui` y `revision-ui`; las reglas visuales
+se mantienen aquí. Ver [agents.md](agents.md).
 
 Claude Code y Codex pueden activarla con `$soffi-ui`. También debe activarse
 automáticamente ante tareas de CSS, Blade, React, tokens, clases `sw-*`, layout,
