@@ -917,17 +917,18 @@
         <section id="tables-cards" class="gal-section">
             <div class="gal-section-head">
                 <h2><i class="fa-solid fa-table-cells-large"></i> Tabla que pasa a tarjetas</h2>
-                <p><code>.sw-table-cards</code> en la tabla. Por debajo de 992px cada fila se ve como tarjeta (dos por fila en tablet); en escritorio no cambia. Reduce el ancho de la ventana para verlo.</p>
+                <p><code>.sw-table-cards</code> en la tabla. Por debajo de 992px cada fila se ve como tarjeta (dos por fila en tablet); en escritorio no cambia. Reduce el ancho de la ventana para verlo. Una columna marcada con <code>.sw-table-cards-hide</code> en su <code>&lt;th&gt;</code> (aquí, Correo) se oculta en la tarjeta y se ve en escritorio.</p>
             </div>
             <div class="gal-preview gal-preview-tight">
                 <div class="sw-table-wrap sw-table-cards-wrap">
                     <table class="sw-table sw-table-cards">
                         <thead>
-                            <tr><th>Empleado</th><th>Departamento</th><th>Salario</th><th>Estado</th><th class="text-center">Acciones</th></tr>
+                            <tr><th>Empleado</th><th class="sw-table-cards-hide">Correo</th><th>Departamento</th><th>Salario</th><th>Estado</th><th class="text-center">Acciones</th></tr>
                         </thead>
                         <tbody>
                             <tr>
                                 <td data-label="Empleado"><span class="sw-table-title">Ana Torres</span><span class="sw-table-subtitle">ana@empresa.com</span></td>
+                                <td data-label="Correo" class="sw-table-cards-hide">ana@empresa.com</td>
                                 <td data-label="Departamento">Contabilidad</td>
                                 <td data-label="Salario" class="sw-money">$1,250.00</td>
                                 <td data-label="Estado"><span class="sw-badge sw-badge-success">Activo</span></td>
@@ -935,6 +936,7 @@
                             </tr>
                             <tr>
                                 <td data-label="Empleado"><span class="sw-table-title">Juan Pérez</span><span class="sw-table-subtitle">juan@empresa.com</span></td>
+                                <td data-label="Correo" class="sw-table-cards-hide">juan@empresa.com</td>
                                 <td data-label="Departamento">Recursos Humanos</td>
                                 <td data-label="Salario" class="sw-money">$980.00</td>
                                 <td data-label="Estado"><span class="sw-badge sw-badge-warning">Pendiente</span></td>
@@ -942,6 +944,7 @@
                             </tr>
                             <tr>
                                 <td data-label="Empleado"><span class="sw-table-title">Marta Ruiz</span><span class="sw-table-subtitle">marta@empresa.com</span></td>
+                                <td data-label="Correo" class="sw-table-cards-hide">marta@empresa.com</td>
                                 <td data-label="Departamento">Transporte</td>
                                 <td data-label="Salario" class="sw-money">$2,590.00</td>
                                 <td data-label="Estado"><span class="sw-badge sw-badge-error">Inactivo</span></td>
@@ -972,6 +975,55 @@
 &lt;/div&gt;
 &lt;!-- soffi-ui.js agrega data-label y .sw-table-cards-wrap al cargar.
      Si las filas llegan por AJAX: swLabelTableCards(contenedor). --&gt;</code></pre>
+                </div>
+            </details>
+        </section>
+
+        <!-- ══════════════════ TABLA DE CAPTURA ══════════════════ -->
+        <section id="tables-cards-form" class="gal-section">
+            <div class="gal-section-head">
+                <h2><i class="fa-solid fa-pen-to-square"></i> Tabla de captura que pasa a tarjetas</h2>
+                <p><code>.sw-table-cards-form</code> junto a <code>.sw-table-cards</code>, para tablas con campos por fila (detalle de un depósito). Por debajo de 992px cada fila es una tarjeta de una columna con campos a todo el ancho y 44px de alto. Poner <code>data-label="Incluir"</code> en la celda de la casilla.</p>
+            </div>
+            <div class="gal-preview gal-preview-tight">
+                <div class="sw-table-wrap sw-table-cards-wrap">
+                    <table class="sw-table sw-detail-table sw-table-cards sw-table-cards-form">
+                        <thead>
+                            <tr><th>Sel.</th><th>Descripción</th><th>Valor</th><th>Concepto</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td data-label="Incluir"><input type="checkbox" checked aria-label="Incluir ahorro"></td>
+                                <td data-label="Descripción"><input type="text" class="sw-input" value="Ahorro obligatorio"></td>
+                                <td data-label="Valor"><input type="number" step="0.01" class="sw-input" value="10.00" inputmode="decimal"></td>
+                                <td data-label="Concepto"><input type="text" class="sw-input" value="Enero 2021"></td>
+                            </tr>
+                            <tr>
+                                <td data-label="Incluir"><input type="checkbox" aria-label="Incluir aporte"></td>
+                                <td data-label="Descripción"><input type="text" class="sw-input" value="Aporte voluntario"></td>
+                                <td data-label="Valor"><input type="number" step="0.01" class="sw-input" value="0.00" inputmode="decimal"></td>
+                                <td data-label="Concepto"><input type="text" class="sw-input" value="ND"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <details class="gal-code">
+                <summary><i class="fa-solid fa-chevron-right"></i> Código</summary>
+                <div class="gal-code-body">
+                    <button class="gal-copy-btn" onclick="galCopy(this)"><i class="fa-regular fa-copy"></i> Copiar</button>
+                    <pre><code>&lt;div class="sw-table-wrap"&gt;
+    &lt;table class="sw-table sw-detail-table sw-table-cards sw-table-cards-form"&gt;
+        &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Sel.&lt;/th&gt;&lt;th&gt;Descripción&lt;/th&gt;&lt;th&gt;Valor&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+        &lt;tbody&gt;
+            &lt;tr&gt;
+                &lt;td data-label="Incluir"&gt;&lt;input type="checkbox"&gt;&lt;/td&gt;
+                &lt;td&gt;&lt;input class="sw-input" name="descripcion[]"&gt;&lt;/td&gt;
+                &lt;td&gt;&lt;input class="sw-input" name="valor[1]" inputmode="decimal"&gt;&lt;/td&gt;
+            &lt;/tr&gt;
+        &lt;/tbody&gt;
+    &lt;/table&gt;
+&lt;/div&gt;</code></pre>
                 </div>
             </details>
         </section>

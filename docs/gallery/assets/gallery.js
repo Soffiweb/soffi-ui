@@ -75,6 +75,7 @@ const GAL_SIDEBAR_GROUPS = [
     ['Utilidades', [
         ['utilidades/dropdown.html#dropdown', 'fa-caret-down', 'Dropdown'],
         ['utilidades/spinner.html#spinner', 'fa-spinner', 'Spinner'],
+        ['utilidades/spinner.html#boton-carga', 'fa-spinner', 'Botón con carga'],
         ['utilidades/tooltip.html#tooltip', 'fa-comment', 'Tooltip'],
         ['utilidades/switch.html#switch', 'fa-toggle-on', 'Switch'],
         ['utilidades/skeleton.html#skeleton', 'fa-align-left', 'Skeleton'],
@@ -83,6 +84,8 @@ const GAL_SIDEBAR_GROUPS = [
     ]],
     ['Datos', [
         ['datos/tablas.html#tables', 'fa-table', 'Tablas'],
+        ['datos/tablas.html#tables-cards', 'fa-table-cells-large', 'Tabla a tarjetas'],
+        ['datos/tablas.html#tables-cards-form', 'fa-pen-to-square', 'Tabla de captura'],
         ['datos/rol.html#rol-summary', 'fa-id-card', 'Resumen de rol'],
         ['datos/paginacion.html#pagination', 'fa-ellipsis', 'Paginación'],
     ]],
