@@ -46,7 +46,7 @@ ejemplos de uso están en [components.md](components.md).
 
 **`src/components/misc.css`** — sw-btn sw-card sw-crud-actions sw-crud-container sw-data-grid sw-data-item sw-data-label sw-data-value sw-list-card sw-list-count sw-money sw-section-block sw-section-block-separated sw-section-title sw-sticky-aside sw-total-copy sw-total-label sw-total-panel sw-total-panel-end sw-total-value
 
-**`src/components/modal.css`** — sw-form-actions sw-modal sw-modal-actions sw-modal-backdrop sw-modal-body sw-modal-close sw-modal-lg sw-modal-mobile-full sw-modal-open sw-modal-sm sw-modal-title
+**`src/components/modal.css`** — sw-form-actions sw-modal sw-modal-actions sw-modal-backdrop sw-modal-body sw-modal-close sw-modal-lg sw-modal-mobile-full sw-modal-no-body sw-modal-open sw-modal-sm sw-modal-title
 
 **`src/components/navigation.css`** — sw-arrow sw-avatar-lg sw-btn sw-main sw-sb-action sw-sb-brand sw-sb-brand-logo sw-sb-brand-name sw-sb-brand-sub sw-sb-close sw-sb-form sw-sb-group sw-sb-label sw-sb-link sw-sb-sub sw-sb-sub-link sw-sb-toggle sw-sidebar sw-sidebar-backdrop sw-sidebar-collapsed sw-sidebar-open sw-sidebar-toggle sw-topbar sw-topbar-actions sw-topbar-brand sw-topbar-company sw-topbar-context-item sw-topbar-environment sw-topbar-environment-pill sw-topbar-logo sw-topbar-logo-company sw-topbar-logo-fallback sw-topbar-meta sw-topbar-period sw-topbar-tenant sw-topbar-title-row sw-user-action sw-user-action-neutral sw-user-arrow sw-user-avatar sw-user-avatar-fallback sw-user-avatar-img sw-user-avatar-photo sw-user-dropdown sw-user-menu sw-user-name sw-user-role sw-user-role-label sw-user-role-value sw-user-trigger
 

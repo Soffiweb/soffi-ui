@@ -1,5 +1,11 @@
 # Changelog
 
+## Sin publicar
+
+### Agregado
+
+- `.sw-modal-no-body` junto a `.sw-modal`: modal de solo título y botones, con una sola línea entre ambos. Opcional; los modales actuales no cambian.
+
 ## 1.6.2 — 2026-12-24
 
 ### Corregido
