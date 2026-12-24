@@ -1,4 +1,4 @@
-/*! Soffi UI 1.6.2 — fuente unica de estilos Soffiweb.
+/*! Soffi UI 1.6.3 — fuente unica de estilos Soffiweb.
  * Generado por scripts/build.php. NO EDITAR: el proximo build lo sobrescribe.
  * Piso de navegador: Chrome/Edge 109 · Firefox 115 ESR · Safari 15.6
  */
@@ -3923,6 +3923,21 @@ body.sw-modal-open {
 
 /* Pie de acciones dentro de un modal: separado del formulario por una línea. */
 .sw-modal .sw-form-actions {
+    padding-top: 14px;
+    border-top: 1px solid var(--dv);
+}
+
+/* Modal sin cuerpo (opt-in): solo titulo y botones, con una sola linea entre
+   ambos. .sw-modal-no-body junto a .sw-modal. */
+.sw-modal.sw-modal-no-body .sw-modal-title {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.sw-modal.sw-modal-no-body .sw-form-actions,
+.sw-modal.sw-modal-no-body .sw-modal-actions {
+    margin-top: 16px;
     padding-top: 14px;
     border-top: 1px solid var(--dv);
 }

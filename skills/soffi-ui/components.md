@@ -309,6 +309,30 @@ Abrir y cerrar **siempre** con `swOpenModal(id)` / `swCloseModal(id)` de
 </div>
 ```
 
+### Sin cuerpo — `.sw-modal-no-body`
+
+Para confirmaciones en las que el título ya lo dice todo: solo título y botones.
+El título pregunta por la acción y nombra qué se afecta ("¿Cerrar el período
+enero 2027?"). Si hay una consecuencia que explicar, usar `.sw-modal-body`. No
+poner el mensaje en un `.sw-alert`: las alertas se cierran solas y dejan el hueco.
+Los campos ocultos del formulario no cuentan como cuerpo.
+
+```html
+<div class="sw-modal sw-modal-sm sw-modal-no-body" role="dialog" aria-modal="true" aria-labelledby="estadoTitulo">
+    <div class="sw-modal-title" id="estadoTitulo">
+        <span>¿Cerrar el período enero 2027?</span>
+        <button type="button" class="sw-modal-close" onclick="swCloseModal('estado')" aria-label="Cerrar">&times;</button>
+    </div>
+    <form method="post" data-sw-loading="Procesando…">
+        <input type="hidden" name="id" value="">
+        <div class="sw-form-actions">
+            <button type="button" class="sw-btn sw-btn-ghost" onclick="swCloseModal('estado')">Cancelar</button>
+            <button type="submit" class="sw-btn sw-btn-primary">Cerrar período</button>
+        </div>
+    </form>
+</div>
+```
+
 Dentro de un formulario parcial reutilizado, cerrar sin hardcodear el id:
 
 ```html

@@ -101,6 +101,21 @@ body.sw-modal-open {
     border-top: 1px solid var(--dv);
 }
 
+/* Modal sin cuerpo (opt-in): solo titulo y botones, con una sola linea entre
+   ambos. .sw-modal-no-body junto a .sw-modal. */
+.sw-modal.sw-modal-no-body .sw-modal-title {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.sw-modal.sw-modal-no-body .sw-form-actions,
+.sw-modal.sw-modal-no-body .sw-modal-actions {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--dv);
+}
+
 /* Modal a pantalla completa en celular (opt-in): .sw-modal-mobile-full junto a
    .sw-modal. Por debajo de 576px ocupa toda la ventana, sin margen, para que un
    formulario largo tenga el mayor espacio posible y un solo scroll. El boton de
