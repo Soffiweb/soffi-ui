@@ -5,7 +5,7 @@ license: MIT
 metadata:
   author: soffiweb
   package: soffiweb/soffi-ui
-  version: "1.6.1"
+  version: "1.6.2"
 ---
 
 # Soffi UI — sistema de diseño Soffiweb

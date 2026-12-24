@@ -104,4 +104,5 @@ mezclarlos; los ejemplos van en tú.
 - [ ] Un error de validación conserva lo escrito y lleva al campo.
 - [ ] Anular o eliminar nombra el registro y lo que va a pasar.
 - [ ] Se completa la tarea principal solo con teclado.
-- [ ] Textos con tildes, sin jerga y con el verbo en el botón.
+- [ ] Textos con tildes, sin jerga y con el verbo en el botón
+      (excepción: los de exportar, que dicen "PDF" o "Excel").

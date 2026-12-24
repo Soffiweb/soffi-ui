@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.6.2 — 2026-12-24
+
+### Corregido
+
+- `.sw-tabs` pasa a otra fila cuando los tabs no caben (`.sw-panel-tabs` ya lo hacía).
+
+### Cambiado
+
+- Skill: nombres cortos en tabs y botones de cabecera.
+
 ## 1.6.1 — 2026-12-24
 
 ### Corregido
