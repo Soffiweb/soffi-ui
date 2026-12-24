@@ -1,4 +1,4 @@
-/*! Soffi UI 1.6.0 — fuente unica de estilos Soffiweb.
+/*! Soffi UI 1.6.1 — fuente unica de estilos Soffiweb.
  * Generado por scripts/build.php. NO EDITAR: el proximo build lo sobrescribe.
  * Piso de navegador: Chrome/Edge 109 · Firefox 115 ESR · Safari 15.6
  */
@@ -6181,6 +6181,27 @@ html[data-sw-sidebar-mode="auto"] .sw-sb-brand-logo {
 .sw-list-filter-actions .sw-btn {
     flex: 0 0 auto;
     white-space: nowrap;
+}
+
+/* En celular una etiqueta larga baja de linea dentro del boton en vez de
+   salirse de el. */
+@media (max-width: 575.98px) {
+    .sw-crud-actions .sw-btn {
+        justify-content: center;
+        min-width: 0;
+        white-space: normal;
+        overflow-wrap: break-word;
+        text-align: center;
+    }
+
+    .sw-crud-actions .sw-btn > i,
+    .sw-crud-actions .sw-btn > svg {
+        flex-shrink: 0;
+    }
+
+    .sw-crud-actions .sw-btn > span {
+        min-width: 0;
+    }
 }
 
 .sw-card.sw-list-card {
