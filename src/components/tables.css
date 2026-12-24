@@ -403,6 +403,9 @@
     .sw-list-filter-row {
         flex-direction: column;
         align-items: stretch;
+        /* En columna, wrap deja que la linea crezca hasta el texto mas largo
+           (un select2) y los campos se salen de la tarjeta. */
+        flex-wrap: nowrap;
         gap: 8px;
     }
 
