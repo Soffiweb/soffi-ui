@@ -1,19 +1,24 @@
 # Changelog
 
-## Sin publicar
+## 1.6.0 — 2026-12-23
 
 ### Agregado
 
 - `.sw-table-cards` + `.sw-table-cards-wrap`: por debajo de 992px cada fila de la tabla se ve como tarjeta (dos por fila en tablet). Opt-in; en escritorio no cambia nada. `swLabelTableCards()` toma las etiquetas del `<thead>`.
 - `data-sw-loading="Guardando…"` en un `<form>`: spinner en el botón al enviar y bloqueo del segundo envío. `swSetLoading()` para envíos por `fetch`.
 - `.sw-table-cards-hide` en un `<th>`: oculta esa columna en las tarjetas (datos secundarios). `.sw-table-cards-form`: tabla de captura con inputs que pasa a tarjetas de una columna. `.sw-modal-mobile-full`: modal a pantalla completa en celular.
-- Skill: capítulos `responsive.md` y `ux.md`, e índice `classes.md` generado con `php scripts/build-class-index.php`.
+- Galería: ejemplos de tabla que pasa a tarjetas, tabla de captura, botón con carga y modal a pantalla completa.
+- Skill: capítulos `responsive.md` y `ux.md`, e índice `classes.md` generado con `php scripts/build-class-index.php`. Reglas nuevas: tarjetas con número par de campos visibles, tablas con inputs en modales de celular, liberar el botón de carga si el envío falla sin recargar, y revisar el foco con campos que otra librería esconde (select2).
 
 ### Cambiado
 
 - `.needs-validation`: al fallar, el foco pasa al primer campo con error y los campos llevan `aria-invalid`.
 - En pantallas táctiles de menos de 992px, los campos usan letra de 16px para que Safari en iPhone no acerque la pantalla.
 - Skill: `components.md` ya no copia el CSS del paquete (estaba desactualizado).
+
+### Para actualizar
+
+No hay clases ni tokens eliminados y todo lo nuevo es opcional. Dos cambios se notan sin tocar el markup: el foco al primer error de `.needs-validation` y la letra de 16px en campos de pantallas táctiles de menos de 992px. Después de actualizar el paquete, publicar los assets (`php artisan vendor:publish --tag=soffi-ui --force`) y revisar los formularios en celular.
 
 ## 1.5.0 — 2026-12-20
 
