@@ -1,4 +1,4 @@
-/*! Soffi UI 1.6.3 — fuente unica de estilos Soffiweb.
+/*! Soffi UI 1.6.4 — fuente unica de estilos Soffiweb.
  * Generado por scripts/build.php. NO EDITAR: el proximo build lo sobrescribe.
  * Piso de navegador: Chrome/Edge 109 · Firefox 115 ESR · Safari 15.6
  */
@@ -6362,6 +6362,9 @@ html[data-sw-sidebar-mode="auto"] .sw-sb-brand-logo {
     .sw-list-filter-row {
         flex-direction: column;
         align-items: stretch;
+        /* En columna, wrap deja que la linea crezca hasta el texto mas largo
+           (un select2) y los campos se salen de la tarjeta. */
+        flex-wrap: nowrap;
         gap: 8px;
     }
 
