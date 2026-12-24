@@ -40,7 +40,7 @@ Usando el markup estándar no hay que escribir nada para esto. No duplicarlo:
 - **Filtros:** el buscador siempre visible; los demás dentro de
   `sw-list-filters-panel`, con `sw-list-filters-toggle` y su contador. Con algún
   filtro activo, el panel llega abierto desde el servidor.
-- **Botones de cabecera:** con dos, `sw-crud-actions-row` (van lado a lado). Con
+- **Botones de cabecera:** con dos, `sw-crud-actions-row` (van lado a lado). Una etiqueta larga baja de línea dentro del botón. Con
   tres o más, `data-sw-overflow="1"`: queda el principal y el resto pasa a "Más
   acciones".
 - **Acciones de fila:** máximo tres a la vista; el resto en `sw-row-menu`.

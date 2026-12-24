@@ -1,5 +1,11 @@
 # Changelog
 
+## Sin publicar
+
+### Corregido
+
+- Por debajo de 576px, un botón de `.sw-crud-actions` con etiqueta larga pasa el texto a otra línea en vez de salirse del botón (se veía con `.sw-crud-actions-row`).
+
 ## 1.6.0 — 2026-12-23
 
 ### Agregado

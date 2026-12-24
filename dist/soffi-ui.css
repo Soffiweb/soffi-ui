@@ -6183,6 +6183,27 @@ html[data-sw-sidebar-mode="auto"] .sw-sb-brand-logo {
     white-space: nowrap;
 }
 
+/* En celular una etiqueta larga baja de linea dentro del boton en vez de
+   salirse de el. */
+@media (max-width: 575.98px) {
+    .sw-crud-actions .sw-btn {
+        justify-content: center;
+        min-width: 0;
+        white-space: normal;
+        overflow-wrap: break-word;
+        text-align: center;
+    }
+
+    .sw-crud-actions .sw-btn > i,
+    .sw-crud-actions .sw-btn > svg {
+        flex-shrink: 0;
+    }
+
+    .sw-crud-actions .sw-btn > span {
+        min-width: 0;
+    }
+}
+
 .sw-card.sw-list-card {
     overflow: visible;
     padding: 22px;
