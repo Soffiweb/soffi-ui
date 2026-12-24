@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.6.4 — 2026-12-24
+
+### Corregido
+
+- Por debajo de 576px, un selector de texto largo (por ejemplo con select2) ya no ensancha la fila de filtros ni se sale de la tarjeta.
+
 ## 1.6.3 — 2026-12-24
 
 ### Agregado
