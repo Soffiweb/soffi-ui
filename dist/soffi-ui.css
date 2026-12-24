@@ -1,4 +1,4 @@
-/*! Soffi UI 1.6.1 — fuente unica de estilos Soffiweb.
+/*! Soffi UI 1.6.2 — fuente unica de estilos Soffiweb.
  * Generado por scripts/build.php. NO EDITAR: el proximo build lo sobrescribe.
  * Piso de navegador: Chrome/Edge 109 · Firefox 115 ESR · Safari 15.6
  */
@@ -7131,6 +7131,7 @@ html[data-sw-sidebar-mode="auto"] .sw-sb-brand-logo {
 
 .sw-tabs {
     display: flex;
+    flex-wrap: wrap;
     border-bottom: var(--brd);
     margin-bottom: 18px;
 }
