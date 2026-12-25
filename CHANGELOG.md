@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.6.5 — 2026-12-25
+
+### Cambiado
+
+- Los avisos `.sw-alert-error`, `.sw-alert-warning` y `role="note"` ya no se cierran solos; se cierran con su botón. `success` e `info` siguen igual.
+
+### Agregado
+
+- `data-sw-persist` para que cualquier aviso se quede.
+
 ## 1.6.4 — 2026-12-24
 
 ### Corregido
