@@ -14,7 +14,10 @@ arma; este capítulo dice **cómo debe responder**.
 | Éxito | `sw-alert sw-alert-success sw-alert-toast` con `role="status"` | corto y en pasado: "Depósito guardado" |
 | Error de campo | `sw-hint-error` bajo el campo | nunca solo en un toast |
 | Error general | `sw-alert sw-alert-error` fijo, con `role="alert"` | no se cierra solo; conserva lo escrito (`old()`) |
-| Sin permiso | `sw-alert sw-alert-info` | qué no puede hacer y a quién pedirlo |
+| Sin permiso | `sw-alert sw-alert-info` con `data-sw-persist` | qué no puede hacer y a quién pedirlo |
+
+Los avisos `success` e `info` se cierran solos a los 7 segundos; `error`, `warning` y
+`role="note"` no. Un aviso `info` que explica la pantalla lleva `data-sw-persist`.
 
 "Vacío por primera vez" y "vacío por filtros" son mensajes distintos: el
 segundo hace creer que se perdieron los datos si dice "Sin registros".

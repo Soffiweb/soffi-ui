@@ -360,7 +360,9 @@ Las funciones de alertas son parte de esa API:
 Corre sola en `DOMContentLoaded`. Por cada `.sw-alert` del documento:
 
 - le agrega un botón `.sw-alert-close` con `aria-label="Cerrar"`
-- programa el auto-cierre a `SW_ALERT_TIMEOUT` (7000 ms)
+- programa el auto-cierre a `SW_ALERT_TIMEOUT` (7000 ms), salvo en
+  `.sw-alert-error`, `.sw-alert-warning`, `role="note"` y `data-sw-persist`,
+  que se quedan hasta que el usuario los cierre
 - apila los toasts con `swStackAlerts()`
 
 No hay que llamarla a mano salvo que inyectes alertas por AJAX después de la

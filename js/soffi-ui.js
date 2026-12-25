@@ -638,6 +638,7 @@ document.addEventListener('click', e => {
 // se apilan si hay varias; las .sw-alert normales se quedan en el flujo de
 // la pagina (ver .sw-alert-toast en components.css).
 const SW_ALERT_TIMEOUT = 7000;
+const SW_ALERT_PERSISTENT = '.sw-alert-error, .sw-alert-warning, [role="note"], [data-sw-persist]';
 
 function swStackAlerts() {
   let offset = 88;
@@ -667,7 +668,10 @@ function swInitAlerts() {
     closeBtn.addEventListener('click', () => swDismissAlert(alert));
     alert.appendChild(closeBtn);
 
-    setTimeout(() => swDismissAlert(alert), SW_ALERT_TIMEOUT);
+    // Errores, advertencias y notas se quedan hasta que el usuario los cierre.
+    if (!alert.matches(SW_ALERT_PERSISTENT)) {
+      setTimeout(() => swDismissAlert(alert), SW_ALERT_TIMEOUT);
+    }
   });
   swStackAlerts();
 }
