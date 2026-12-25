@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.6.6 — 2026-12-25
+
+### Corregido
+
+- Abrir un select2 con `dropdownParent` ancho (por ejemplo, el modal) ya no ensancha la ventana ni crea scroll horizontal.
+
 ## 1.6.5 — 2026-12-25
 
 ### Cambiado
