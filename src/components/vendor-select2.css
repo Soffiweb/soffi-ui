@@ -13,7 +13,9 @@
     white-space: nowrap !important;
 }
 
-.select2-container {
+/* Solo el control: la envoltura de la lista abierta tambien lleva .select2-container
+   y al 100% ensancha el modal (scroll horizontal). No lleva .select2. */
+.select2.select2-container {
     width: 100% !important;
 }
 

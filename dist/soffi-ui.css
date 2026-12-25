@@ -1,4 +1,4 @@
-/*! Soffi UI 1.6.5 — fuente unica de estilos Soffiweb.
+/*! Soffi UI 1.6.6 — fuente unica de estilos Soffiweb.
  * Generado por scripts/build.php. NO EDITAR: el proximo build lo sobrescribe.
  * Piso de navegador: Chrome/Edge 109 · Firefox 115 ESR · Safari 15.6
  */
@@ -7311,7 +7311,9 @@ html[data-sw-sidebar-mode="auto"] .sw-sb-brand-logo {
     white-space: nowrap !important;
 }
 
-.select2-container {
+/* Solo el control: la envoltura de la lista abierta tambien lleva .select2-container
+   y al 100% ensancha el modal (scroll horizontal). No lleva .select2. */
+.select2.select2-container {
     width: 100% !important;
 }
 

@@ -20,6 +20,8 @@ capítulos de CSS.
 | Auth           | `laravel/ui` o manual                             |
 
 **jQuery** solo se carga si el proyecto usa select2. No es dependencia de Soffi UI.
+Soffi UI estira a 100% solo el control de select2, no la envoltura de la lista: `dropdownParent` puede ser
+el modal sin CSS adicional en la app (desde 1.6.6).
 
 ---
 
